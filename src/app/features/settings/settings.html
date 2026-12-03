@@ -1,0 +1,26 @@
+<div class="page settings-page">
+  <p class="eyebrow">Preferences</p>
+  <h1>Settings</h1>
+  <p class="lede">Choose your appearance and manage the practice data stored in this browser.</p>
+
+  <!--
+    Future feature: show this section only when every question bank supports
+    real A1–B2 filtering. Changing the value previously changed labels only.
+  <section class="settings-card card">
+    <div><h2>Practice level</h2><p>Used to label new results. Content filtering by level will be added as the question bank grows.</p></div>
+    <label><span class="sr-label">Selected level</span><select [value]="storage.selectedLevel()" (change)="changeLevel($event)">@for (level of levels; track level) { <option [value]="level">{{ level }}</option> }</select></label>
+  </section>
+  -->
+
+  <section class="settings-card card">
+    <div><h2>Appearance</h2><p>Choose the theme that is most comfortable for you.</p></div>
+    <div class="theme-buttons" role="group" aria-label="Color theme"><button type="button" [class.active]="storage.theme() === 'light'" (click)="changeTheme('light')">Light</button><button type="button" [class.active]="storage.theme() === 'dark'" (click)="changeTheme('dark')">Dark</button></div>
+  </section>
+
+  <section class="privacy card">
+    <span class="status-chip ready">Local by design</span><h2>Your data stays in this browser</h2>
+    <p>Practice scores are stored in LocalStorage. No responses, microphone data, or personal information are sent to a server in this version.</p>
+    <button class="danger-button" type="button" [disabled]="!storage.history().length" (click)="clearHistory()">Delete practice history</button>
+    @if (cleared()) { <p class="confirmation" role="status">Practice history deleted.</p> }
+  </section>
+</div>

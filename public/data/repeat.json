@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.2",
+  "items": [
+    { "id": "REPEAT-B1-001", "level": "B1", "sentence": "I take full responsibility for every unanswered question.", "audio": "/audio/repeat/repeat-001.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-002", "level": "B1", "sentence": "Please have this piece of chocolate cake I baked last night.", "audio": "/audio/repeat/repeat-002.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-003", "level": "B1", "sentence": "We let the cat out at night.", "audio": "/audio/repeat/repeat-003.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-004", "level": "B1", "sentence": "How was your carpool ride?", "audio": "/audio/repeat/repeat-004.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-005", "level": "B1", "sentence": "Let's wait a while longer and then decide what to do.", "audio": "/audio/repeat/repeat-005.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-006", "level": "B1", "sentence": "I want to have a cup of tea.", "audio": "/audio/repeat/repeat-006.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-007", "level": "B1", "sentence": "What a spectacular sight it was.", "audio": "/audio/repeat/repeat-007.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-008", "level": "B1", "sentence": "Please make a cup of herbal tea for me.", "audio": "/audio/repeat/repeat-008.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-009", "level": "B1", "sentence": "Why do you keep forwarding jokes to me?", "audio": "/audio/repeat/repeat-009.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-010", "level": "B1", "sentence": "Please hurry and get someone to help before I fall.", "audio": "/audio/repeat/repeat-010.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-011", "level": "B1", "sentence": "Were you able to explain the situation to your colleague?", "audio": "/audio/repeat/repeat-011.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-012", "level": "B1", "sentence": "According to his friends, the house he lives in was haunted.", "audio": "/audio/repeat/repeat-012.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-013", "level": "B1", "sentence": "Are there any milk cartons available in the store?", "audio": "/audio/repeat/repeat-013.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-014", "level": "B1", "sentence": "We offer live customer support 24 hours a day, even on weekends.", "audio": "/audio/repeat/repeat-014.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-015", "level": "B1", "sentence": "Switch off the television before you go to sleep.", "audio": "/audio/repeat/repeat-015.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-016", "level": "B1", "sentence": "Fortunately, my teacher increased my study hours.", "audio": "/audio/repeat/repeat-016.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-017", "level": "B1", "sentence": "It took me two hours to reach the office.", "audio": "/audio/repeat/repeat-017.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-018", "level": "B1", "sentence": "You can use our web check-in services three hours before the flight.", "audio": "/audio/repeat/repeat-018.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-019", "level": "B1", "sentence": "Let me take your trench coat and dry it before you wear it again.", "audio": "/audio/repeat/repeat-019.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-020", "level": "B1", "sentence": "Repaying debt on time improves your credit score.", "audio": "/audio/repeat/repeat-020.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-021", "level": "B1", "sentence": "We give automatic boarding priority to List A customers.", "audio": "/audio/repeat/repeat-021.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-022", "level": "B1", "sentence": "Send him to my office right now!", "audio": "/audio/repeat/repeat-022.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-023", "level": "B1", "sentence": "He parked his car and rushed to the hospital.", "audio": "/audio/repeat/repeat-023.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-024", "level": "B1", "sentence": "Can I use your phone for five minutes?", "audio": "/audio/repeat/repeat-024.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-025", "level": "B1", "sentence": "No one talks to me like that!", "audio": "/audio/repeat/repeat-025.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-026", "level": "B1", "sentence": "Stop doing that or I’ll complain to your teacher!", "audio": "/audio/repeat/repeat-026.mp3", "recordingTime": 15 },
+    { "id": "REPEAT-B1-027", "level": "B1", "sentence": "Did you know she is getting married in August?", "audio": "/audio/repeat/repeat-027.mp3", "recordingTime": 15 }
+  ]
+}

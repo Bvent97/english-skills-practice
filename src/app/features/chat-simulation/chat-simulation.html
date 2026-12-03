@@ -1,0 +1,97 @@
+<div class="page chat-page">
+  @if (phase() === 'select') {
+    <p class="eyebrow">Customer care · adaptive practice</p>
+    <h1>Chat simulation</h1>
+    <p class="lede">Each choice changes the customer's immediate reaction and your score, then returns to the same logical workflow. This keeps the practice realistic without creating an unmanageable decision tree.</p>
+
+    @if (loading()) {
+      <section class="card loading-card">Loading scenarios…</section>
+    } @else {
+      <section class="scenario-grid" aria-label="Chat scenarios">
+        @for (item of scenarios(); track item.id) {
+          <article class="card scenario-card">
+            <span class="scenario-code">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+            <div><span class="status-chip ready">{{ item.steps.length }} decisions</span><h2>{{ item.title }}</h2><p>{{ item.description }}</p></div>
+            <button type="button" class="primary-button" (click)="startScenario(item)">Start scenario</button>
+          </article>
+        }
+      </section>
+      <section class="card method-note"><strong>How scoring works</strong><p>Best responses earn 3 points, acceptable responses earn 2, weak responses earn 1, and risky responses earn 0. Conversation choices make up 85% of the result; the exact case summary makes up 15%.</p></section>
+    }
+  } @else if (scenario(); as activeScenario) {
+    @if (phase() === 'chat') {
+      <div class="simulation-heading">
+        <div><p class="eyebrow">Chat simulation · {{ activeScenario.customer }}</p><h1>{{ activeScenario.title }}</h1></div>
+        <div class="heading-actions"><div class="step-counter"><span>Progress</span><strong>{{ complete() ? activeScenario.steps.length : stepIndex() + 1 }} / {{ activeScenario.steps.length }}</strong></div><button type="button" class="secondary-button" (click)="chooseAnother()">Exit scenario</button></div>
+      </div>
+      <div class="progress-track" aria-label="Scenario progress"><span [style.width.%]="progress()"></span></div>
+
+      <div class="simulation-layout">
+        <aside class="card guideline-panel">
+          <span class="status-chip">Guidelines</span>
+          <h2>{{ activeScenario.guidelineTitle }}</h2>
+          <ol>@for (guideline of activeScenario.guidelines; track guideline) { <li>{{ guideline }}</li> }</ol>
+          <div class="guide-list"><span>Other documents</span><button type="button" disabled>Vehicle theft claim</button><button type="button" disabled>General policy inquiry</button></div>
+        </aside>
+
+        <section class="card chat-workspace">
+          <div class="conversation" aria-live="polite">
+            @for (message of messages(); track $index) {
+              <article class="message" [class.agent]="message.role === 'agent'">
+                <span>{{ message.role === 'agent' ? 'You' : activeScenario.customer }}</span>
+                <p>{{ message.text }}</p>
+              </article>
+            }
+            <span class="conversation-end" aria-hidden="true"></span>
+          </div>
+
+          @if (!complete() && currentStep(); as step) {
+            @if (lastFeedback(); as feedback) {
+              <div class="choice-feedback" [class.strong]="feedback.score === 3" [class.risky]="feedback.score === 0" role="status"><strong>{{ feedbackLabel(feedback.score) }}</strong><p>{{ feedback.coaching }}</p></div>
+            }
+            <div class="response-options" aria-label="Available responses">
+              @for (option of step.options; track option.id) {
+                <button type="button" [class.selected]="selectedOptionId() === option.id" (click)="selectOption(option)"><span>{{ option.id }}</span>{{ option.text }}</button>
+              }
+            </div>
+            <div class="composer">
+              <label for="selected-response">Selected response</label>
+              <div><textarea id="selected-response" rows="2" readonly [value]="composerText()" placeholder="Select a response from the panel above."></textarea><button type="button" class="primary-button" [disabled]="!selectedOptionId()" (click)="send()">Send</button></div>
+            </div>
+          } @else {
+            <div class="scenario-complete"><span class="status-chip ready">Conversation complete</span><h2>Write the case summary to finish.</h2><p>Your choices are recorded. The summary checks whether you captured the final outcome accurately.</p><button type="button" class="primary-button" (click)="openSummary()">Continue to summary</button></div>
+          }
+        </section>
+      </div>
+    } @else if (phase() === 'summary') {
+      <p class="eyebrow">Chat simulation · exact summary</p>
+      <h1>Document the outcome.</h1>
+      <p class="lede">Type the case summary exactly as shown. Capitalization, punctuation, and spacing count.</p>
+      <section class="card summary-card">
+        <div class="summary-target"><span>Required summary</span><p>{{ activeScenario.summary }}</p></div>
+        <label for="case-summary">Your summary</label>
+        <textarea id="case-summary" rows="7" [value]="summaryText()" (input)="updateSummary($event)" (paste)="$event.preventDefault()" spellcheck="false" autocomplete="off" placeholder="Enter your text here"></textarea>
+        <div class="summary-meta"><span>Exact-match accuracy</span><strong>{{ summaryAccuracy() }}%</strong></div>
+        <div class="summary-actions"><button type="button" class="primary-button" [disabled]="!summaryText().length" (click)="finishSummary()">Finish simulation</button><button type="button" class="secondary-button" (click)="chooseAnother()">Exit scenario</button></div>
+      </section>
+    } @else if (result(); as final) {
+      <p class="eyebrow">Chat simulation · complete</p>
+      <h1>{{ final.overall }}% overall</h1>
+      <p class="lede">The score combines professional decision-making with exact case documentation.</p>
+      <section class="card result-card">
+        <div class="score-panel"><span>Overall score</span><strong>{{ final.overall }}%</strong><small>{{ final.overall === 100 ? 'Perfect route' : final.overall >= 80 ? 'Strong route' : final.overall >= 60 ? 'Developing route' : 'Needs review' }}</small></div>
+        <div class="result-details">
+          <div><span>Conversation decisions</span><strong>{{ final.conversation }}%</strong></div>
+          <div><span>Summary accuracy</span><strong>{{ final.summary }}%</strong></div>
+          <div><span>Best responses</span><strong>{{ final.strongChoices }}/{{ final.totalChoices }}</strong></div>
+          <div><span>Scenario</span><strong>{{ activeScenario.customer }}</strong></div>
+        </div>
+        <details>
+          <summary>Review every decision</summary>
+          <ol>@for (choice of choices(); track choice.stepId) { <li><strong>{{ feedbackLabel(choice.score) }}:</strong> {{ choice.text }}<p>{{ choice.coaching }}</p></li> }</ol>
+        </details>
+        <div class="result-actions"><button type="button" class="primary-button" (click)="startScenario(activeScenario)">Retry this scenario</button><button type="button" class="secondary-button" (click)="chooseAnother()">Choose another</button><a class="text-link" routerLink="/history">View history</a></div>
+      </section>
+    }
+  }
+</div>

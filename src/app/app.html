@@ -1,0 +1,29 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <a class="brand" routerLink="/" aria-label="English Practice home">
+    <span class="brand-mark" aria-hidden="true">EP</span>
+    <span>
+      <strong>English Practice</strong>
+      <small>Build confidence every day</small>
+    </span>
+  </a>
+
+  <nav aria-label="Main navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/practice" routerLinkActive="active">Practice</a>
+    <a routerLink="/history" routerLinkActive="active">History</a>
+    <a routerLink="/settings" routerLinkActive="active">Settings</a>
+  </nav>
+
+  <!-- Future feature: restore the level pill when content is filtered by level. -->
+</header>
+
+<main id="main-content">
+  <router-outlet />
+</main>
+
+<footer>
+  <p>English Practice <span aria-hidden="true">·</span> Your progress stays on this device.</p>
+  <a routerLink="/settings">Privacy &amp; settings</a>
+</footer>

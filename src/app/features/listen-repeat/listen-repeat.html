@@ -1,0 +1,111 @@
+<div class="page repeat-page">
+  <p class="eyebrow">Listen & repeat · local recording</p>
+  <h1>Hear it. Repeat it.</h1>
+  <p class="lede">Listen to the complete sentence, record what you heard, and reveal the transcript only when you are ready to compare.</p>
+
+  @if (loading()) {
+    <section class="card state" aria-live="polite">Loading repeat exercises…</section>
+  } @else if (loadError()) {
+    <section class="card state">
+      <h2>Repeat exercises are unavailable.</h2>
+      <p>Check the repeat data file and try again.</p>
+      <a class="secondary-button" routerLink="/practice">Back to practice</a>
+    </section>
+  } @else if (finished()) {
+    <section class="card result" aria-live="polite">
+      <span class="status-chip ready">Session complete</span>
+      <p class="result-number">{{ exercises().length }}</p>
+      <h2>sentences heard and repeated</h2>
+      <p>Your recordings remain only on this device. No automatic pronunciation score was generated.</p>
+      <div>
+        <button class="primary-button" type="button" (click)="restart()">Practice again</button>
+        <a class="secondary-button" routerLink="/practice">Choose another skill</a>
+      </div>
+    </section>
+  } @else if (current(); as exercise) {
+    <header class="repeat-header">
+      <div>
+        <span class="status-chip ready">Listening memory</span>
+        <h2>Sentence {{ index() + 1 }} of {{ exercises().length }}</h2>
+      </div>
+      <strong>{{ progressPercent() }}%</strong>
+    </header>
+    <div class="progress-track" aria-hidden="true"><span [style.width.%]="progress()"></span></div>
+
+    @if (restoring()) {
+      <section class="card state" aria-live="polite">Checking for a recording saved on this device…</section>
+    } @else {
+      <section class="card listening-card">
+        <div class="step-heading">
+          <span>1</span>
+          <div><p>Listen first</p><h3>Play the complete sentence</h3></div>
+        </div>
+        @if (phase() !== 'recording') {
+          <audio
+            controls
+            preload="metadata"
+            [src]="exercise.audio"
+            (canplay)="referenceReady.set(true)"
+            (ended)="markHeard()"
+            (error)="referenceMissing.set(true)"
+            aria-label="Sentence to repeat">
+          </audio>
+          @if (referenceMissing()) {
+            <p class="audio-error" role="status">Audio file not found: <code>{{ exercise.audio }}</code></p>
+          } @else if (heard()) {
+            <p class="success-note" role="status">Complete. You can record your repetition now.</p>
+          } @else {
+            <p>{{ referenceReady() ? 'Listen through to the end to unlock recording.' : 'Checking reference audio…' }}</p>
+          }
+        } @else {
+          <p class="muted-note">The reference is paused while your microphone is recording.</p>
+        }
+      </section>
+
+      @if (phase() === 'ready') {
+        <section class="card recorder-card">
+          <div class="step-heading">
+            <span>2</span>
+            <div><p>Repeat from memory</p><h3>Record your voice</h3></div>
+          </div>
+          <p>You have up to {{ exercise.recordingTime }} seconds. The transcript stays hidden until your recording is complete.</p>
+          <button class="primary-button" type="button" [disabled]="!heard() || referenceMissing()" (click)="startRecording()">Start recording</button>
+        </section>
+        @if (permissionError()) { <p class="alert error" role="alert">{{ permissionError() }}</p> }
+        @if (storageNotice()) { <p class="alert" role="status">{{ storageNotice() }}</p> }
+      } @else if (phase() === 'recording') {
+        <section class="card recording-card" aria-live="polite">
+          <span class="recording-dot" aria-hidden="true"></span>
+          <div><p>Recording your repetition</p><strong role="timer">{{ timerLabel() }}</strong></div>
+          <button class="secondary-button" type="button" (click)="stopRecording()">Stop recording</button>
+        </section>
+      } @else if (recordedUrl(); as recording) {
+        <section class="card transcript-card">
+          <div class="step-heading">
+            <span>3</span>
+            <div><p>Reveal and compare</p><h3>Exact transcript</h3></div>
+          </div>
+          <blockquote>{{ exercise.sentence }}</blockquote>
+        </section>
+
+        <section class="card recording-review">
+          <span class="status-chip ready">Your recording</span>
+          <h3>Listen to your repetition</h3>
+          <audio controls [src]="recording" aria-label="Your repeated sentence"></audio>
+          <p>{{ storageNotice() }}</p>
+          <button class="secondary-button" type="button" (click)="deleteRecording()">Delete and try again</button>
+        </section>
+
+        <section class="card self-review">
+          <h3>Quick self-review</h3>
+          <ul>
+            <li>Did you repeat every word in the same order?</li>
+            <li>Was your rhythm close to the original?</li>
+            <li>Did your pronunciation stay clear?</li>
+          </ul>
+          <button class="primary-button" type="button" (click)="next()">{{ index() === exercises().length - 1 ? 'Finish session' : 'Next sentence' }}</button>
+        </section>
+      }
+    }
+  }
+</div>

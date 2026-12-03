@@ -1,0 +1,69 @@
+<div class="page typing-page">
+  @if (phase() === 'instructions') {
+    <p class="eyebrow">Typing · English (US)</p>
+    <h1>Typing assessment</h1>
+    <p class="lede">Build speed without sacrificing accuracy. You will complete one practice passage and one scored passage.</p>
+
+    <section class="card instructions-card">
+      <header>
+        <div><span class="status-chip ready">Ready</span><h2>Instructions</h2></div>
+        <dl><div><dt>Questions</dt><dd>1 scored</dd></div><div><dt>Time</dt><dd>60 seconds</dd></div></dl>
+      </header>
+      <ul>
+        <li>This test measures your typing speed and accuracy.</li>
+        <li>You will first see a practice question, which will not be scored.</li>
+        <li>The scored question starts immediately after practice.</li>
+        <li>Each passage has a 60-second timer and advances automatically when time runs out.</li>
+        <li>Type the text exactly as shown, including punctuation, capitalization, and spacing.</li>
+        <li>You may use Backspace to correct errors. Copying, pasting, and dropping text are disabled.</li>
+        <li>Use a physical keyboard on a desktop or laptop for the closest test experience.</li>
+      </ul>
+      <button type="button" class="primary-button" (click)="startPractice()">Start practice</button>
+    </section>
+  } @else if (phase() === 'practice' || phase() === 'assessment') {
+    <p class="eyebrow">Typing · {{ phase() === 'practice' ? 'Practice — not scored' : 'Scored assessment' }}</p>
+    <div class="typing-heading">
+      <div><h1>Type exactly as shown.</h1><p class="lede">Match every character, including punctuation and spaces.</p></div>
+      <div class="timer" [class.urgent]="secondsLeft() <= 10" role="timer" aria-live="off"><span>Time left</span><strong>{{ timerLabel() }}</strong></div>
+    </div>
+
+    <section class="card typing-card">
+      <div class="passage" aria-label="Text to type">
+        @for (item of passageCharacters(); track $index) {
+          <span [class.correct]="item.state === 'correct'" [class.incorrect]="item.state === 'incorrect'">{{ item.character }}</span>
+        }
+      </div>
+
+      <label for="typing-input">Your typing</label>
+      <textarea id="typing-input" rows="8" [value]="typed()" (input)="updateTyped($event)" (paste)="$event.preventDefault()" (drop)="$event.preventDefault()" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="typing-help"></textarea>
+      <p id="typing-help" class="typing-help">Paste and drag-and-drop are disabled. Backspace is allowed.</p>
+
+      <div class="live-stats" aria-label="Live typing statistics">
+        <div><span>Speed</span><strong>{{ wpm() }} WPM</strong></div>
+        <div><span>Accuracy</span><strong>{{ accuracy() }}%</strong></div>
+        <div><span>Completion</span><strong>{{ completion() }}%</strong></div>
+      </div>
+
+      <div class="typing-actions">
+        <button type="button" class="primary-button" [disabled]="!typed().length" (click)="submit()">{{ phase() === 'practice' ? 'Continue to assessment' : 'Submit answer' }}</button>
+        <button type="button" class="secondary-button" (click)="restart()">Exit session</button>
+      </div>
+    </section>
+  } @else if (finalResult(); as result) {
+    <p class="eyebrow">Typing · Session complete</p>
+    <h1>Your typing results</h1>
+    <p class="lede">Speed matters, but exact text is the goal. Use the breakdown to choose your next practice focus.</p>
+
+    <section class="card result-card">
+      <div class="result-primary"><span>Words per minute</span><strong>{{ result.wpm }}</strong><small>WPM</small></div>
+      <div class="result-grid">
+        <div><span>Accuracy</span><strong>{{ result.accuracy }}%</strong></div>
+        <div><span>Completion</span><strong>{{ result.completion }}%</strong></div>
+        <div><span>Exact characters</span><strong>{{ result.correctCharacters }}/{{ result.totalCharacters }}</strong></div>
+        <div><span>Time used</span><strong>{{ result.elapsedSeconds }}s</strong></div>
+      </div>
+      <p class="result-note">Your scored result was saved only in this browser.</p>
+      <div class="typing-actions"><button type="button" class="primary-button" (click)="restart()">Try again</button><a class="secondary-button" routerLink="/history">View history</a></div>
+    </section>
+  }
+</div>

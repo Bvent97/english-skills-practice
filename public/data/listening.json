@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.3",
+  "sets": [
+    {
+      "id": "LIST-B1-001",
+      "enabled": true,
+      "level": "B1",
+      "title": "Flight ticket cancellation",
+      "category": "airline customer service",
+      "audio": "/audio/listening/flight-cancellation-001.mp3",
+      "transcript": "Customer: Hi, I had booked tickets for me and my daughter for June nineteenth. I want to cancel one ticket. How do I do that? Agent: I can help you with that, sir. May I have your name and itinerary number? Customer: My name is Jacob Matthew, and I don't know what my itinerary number is. I can't find it on the ticket. Agent: Do you have your ticket with you right now? Customer: Yes, I have it. It is dated June nineteenth and the flight is from Australia to the UK via Dubai. Agent: You can find the five-digit itinerary number on the back of the ticket. Customer: I still can't find it. The print is so small. You should print these kind of details in big bold font. Agent: I think you are looking at the wrong place. The itinerary number is in big font in the top left corner. Customer: Oh yes, here it is. The number is one two zero one two. Agent: Thank you. The processing will take a few seconds. Can I please place you on hold? Customer: I have already spent too much time on this call. Please process this quickly.",
+      "questions": [
+        {
+          "id": "LIST-B1-001-Q01",
+          "level": "B1",
+          "category": "main idea",
+          "prompt": "What was the purpose of the customer's call?",
+          "options": [
+            { "id": "A", "text": "To book a ticket." },
+            { "id": "B", "text": "To cancel a ticket." },
+            { "id": "C", "text": "To learn his itinerary number." },
+            { "id": "D", "text": "To learn the status of the reservation." }
+          ],
+          "correctOptionId": "B",
+          "explanation": "The customer wants to cancel one of the two tickets he booked."
+        },
+        {
+          "id": "LIST-B1-001-Q02",
+          "level": "B1",
+          "category": "specific detail",
+          "prompt": "What was the final destination of the flight?",
+          "options": [
+            { "id": "A", "text": "Australia." },
+            { "id": "B", "text": "UK." },
+            { "id": "C", "text": "Dubai." },
+            { "id": "D", "text": "US." }
+          ],
+          "correctOptionId": "B",
+          "explanation": "The flight travels from Australia to the UK, with a connection in Dubai."
+        },
+        {
+          "id": "LIST-B1-001-Q03",
+          "level": "B1",
+          "category": "inference",
+          "prompt": "What is Riya's job profile?",
+          "options": [
+            { "id": "A", "text": "Flight attendant." },
+            { "id": "B", "text": "Bank refund agent." },
+            { "id": "C", "text": "Airport inquiry associate." },
+            { "id": "D", "text": "Travel agent." }
+          ],
+          "correctOptionId": "D",
+          "explanation": "Her role in helping with the itinerary and ticket cancellation indicates that she is a travel agent."
+        },
+        {
+          "id": "LIST-B1-001-Q04",
+          "level": "B1",
+          "category": "purpose",
+          "prompt": "Why was the customer's call placed on hold?",
+          "options": [
+            { "id": "A", "text": "To find the itinerary number." },
+            { "id": "B", "text": "To process the cancellation of the ticket." },
+            { "id": "C", "text": "To process the reservation." },
+            { "id": "D", "text": "To direct the call to the manager." }
+          ],
+          "correctOptionId": "B",
+          "explanation": "The agent needs a few moments to process the ticket cancellation."
+        },
+        {
+          "id": "LIST-B1-001-Q05",
+          "level": "B1",
+          "category": "professional response",
+          "prompt": "How should the associate respond after the customer says, 'I have already spent too much time on this call. Please process this quickly'?",
+          "options": [
+            { "id": "A", "text": "I will do it quickly, sir. Give me a couple of minutes. I am placing your call on hold." },
+            { "id": "B", "text": "Sir, it took so much time because you could not find the itinerary number." },
+            { "id": "C", "text": "This is the usual process, sir. It takes a few minutes to cancel the ticket." },
+            { "id": "D", "text": "If you will allow me to place you on hold, I will be able to process the cancellation more quickly." }
+          ],
+          "correctOptionId": "D",
+          "explanation": "This response is professional because it asks the customer's permission and explains how placing the call on hold will help."
+        }
+      ]
+    },
+    {
+      "id": "LIST-B1-002",
+      "enabled": false,
+      "level": "B1",
+      "title": "Hotel check-in request",
+      "category": "hotel service",
+      "audio": "/audio/listening/hotel-checkin-001.mp3",
+      "transcript": "Receptionist: Welcome to the Parkview Hotel. Are you checking in? Guest: Yes, the reservation is under Elena Ruiz. Receptionist: I found it. You booked a double room for two nights. Guest: That’s right. Could you also send an extra towel to the room, please? Receptionist: Of course. I’ll arrange that now.",
+      "questions": [
+        {
+          "id": "LIST-B1-002-Q01",
+          "level": "B1",
+          "category": "specific detail",
+          "prompt": "What extra item did the guest request?",
+          "options": [
+            { "id": "A", "text": "A room key" },
+            { "id": "B", "text": "A blanket" },
+            { "id": "C", "text": "A towel" },
+            { "id": "D", "text": "A suitcase" }
+          ],
+          "correctOptionId": "C",
+          "explanation": "The guest asks the receptionist to send an extra towel."
+        }
+      ]
+    },
+    {
+      "id": "LIST-B1-003",
+      "enabled": true,
+      "level": "B1",
+      "title": "Special assistance for an elderly passenger",
+      "category": "airline special assistance",
+      "audio": "/audio/listening/airline-special-assistance-001.mp3",
+      "transcript": "Agent: Hi, my name is Ria. Thank you for calling G T B Fly Airways. How may I help you? Customer: Hi, my name is Peter. My father is traveling to New York on your eleven A M flight tomorrow. He is seventy years old and has some difficulty walking. He's traveling alone. I would like to get him some assistance both on and off the flight. Agent: I will be glad to help you with that, sir. I can reserve an accessible seat and also assign an attendant to him. Can you please give me his details? Customer: His name is John Matthew, and he is traveling on flight number two two three tomorrow, July twelfth. Agent: Thank you, sir. I have reserved an accessible seat for him. His seat number is A three. Does he suffer from any specific health conditions? Customer: Yes, he is diabetic. He has recently undergone knee surgery too. Agent: I see. Regarding his medications, please ensure that he carries the doctor's prescription for approval from the airport authority. If he doesn't bring the prescription, he will be asked to store his medications in his checked baggage. Customer: Oh yes, I am aware of the procedure. I have the prescription with me. Agent: Okay, sir, is there anything else I can help you with? Customer: Can you send me an email confirmation that the requested arrangements have been made for my father's flight? Agent: Yes, sir, I will do that. However, the confirmation won't include the seat details. That will be done when your father checks in. Customer: That shouldn't be a problem since you say you have already reserved the seat for him. Thank you for your time. Agent: You are welcome, sir. It was a pleasure to assist you today. Thanks again for flying G T B Fly Airways.",
+      "questions": [
+        {
+          "id": "LIST-B1-003-Q01",
+          "level": "B1",
+          "category": "main idea",
+          "prompt": "What was the primary purpose of the customer's call?",
+          "options": [
+            { "id": "A", "text": "To book air tickets for his father." },
+            { "id": "B", "text": "To make special arrangements for his father." },
+            { "id": "C", "text": "To reserve an accessible seat for his father." },
+            { "id": "D", "text": "To inquire if his father could carry medications on the flight." }
+          ],
+          "correctOptionId": "B",
+          "explanation": "Peter calls to arrange assistance for his elderly father both on and off the flight."
+        },
+        {
+          "id": "LIST-B1-003-Q02",
+          "level": "B1",
+          "category": "specific detail",
+          "prompt": "Why was it important to carry the doctor's prescription to the airport?",
+          "options": [
+            { "id": "A", "text": "To get approval to carry medications in checked baggage." },
+            { "id": "B", "text": "To bring a wheelchair on the flight." },
+            { "id": "C", "text": "To guarantee an accessible seat on the flight." },
+            { "id": "D", "text": "To get approval to carry medications in carry-on baggage." }
+          ],
+          "correctOptionId": "D",
+          "explanation": "The prescription is required for airport approval; otherwise the medications must be stored in checked baggage."
+        },
+        {
+          "id": "LIST-B1-003-Q03",
+          "level": "B1",
+          "category": "purpose",
+          "prompt": "Why did the customer want the associate to email him?",
+          "options": [
+            { "id": "A", "text": "To confirm that seat A3 would be provided." },
+            { "id": "B", "text": "To confirm that the desired arrangements had been made." },
+            { "id": "C", "text": "To confirm that the medications would be allowed on the flight." },
+            { "id": "D", "text": "To confirm that web check-in had been completed." }
+          ],
+          "correctOptionId": "B",
+          "explanation": "Peter asks for an email confirming that the requested assistance arrangements have been made."
+        },
+        {
+          "id": "LIST-B1-003-Q04",
+          "level": "B1",
+          "category": "specific detail",
+          "prompt": "What is the customer's father's flight destination?",
+          "options": [
+            { "id": "A", "text": "Los Angeles" },
+            { "id": "B", "text": "New York" },
+            { "id": "C", "text": "Seattle" },
+            { "id": "D", "text": "Denver" }
+          ],
+          "correctOptionId": "B",
+          "explanation": "Peter says that his father is traveling to New York."
+        },
+        {
+          "id": "LIST-B1-003-Q05",
+          "level": "B1",
+          "category": "inference",
+          "prompt": "What was the customer's attitude toward the customer relations agent?",
+          "options": [
+            { "id": "A", "text": "He trusted the agent when she said she had reserved seat A3." },
+            { "id": "B", "text": "He had his doubts when the agent said she had reserved seat A3." },
+            { "id": "C", "text": "He was appreciative toward the agent for reserving seat A3." },
+            { "id": "D", "text": "He was irritated since the agent did not listen to his entire request first." }
+          ],
+          "correctOptionId": "A",
+          "explanation": "Peter accepts the agent's assurance that the seat has already been reserved even though the email will not include seat details."
+        }
+      ]
+    }
+  ]
+}

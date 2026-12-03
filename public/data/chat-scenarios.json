@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.1",
+  "items": [
+    {
+      "id": "CHAT-B1-CLAIM-001",
+      "level": "B1",
+      "title": "Vehicle accident claim",
+      "customer": "Jenny Cordon",
+      "description": "Open a claim, verify the customer, collect accident details, and arrange the vehicle evaluation.",
+      "guidelineTitle": "Vehicle accident claim",
+      "guidelines": [
+        "Acknowledge the accident and check whether the customer is safe.",
+        "Request the policy number, then verify the full name and residential address.",
+        "Collect the vehicle make, model, and year before discussing the accident details.",
+        "Confirm who was driving and whether anyone was injured.",
+        "Arrange the damage evaluation and explain what happens next."
+      ],
+      "openingMessage": "Hi. Good morning. My name is Jenny.",
+      "steps": [
+        {
+          "id": "claim-greeting",
+          "options": [
+            {
+              "id": "A",
+              "text": "Hi Jenny. How may I help you?",
+              "score": 3,
+              "coaching": "Open and professional: it invites the customer to explain the reason for the contact.",
+              "customerReply": "I had an accident yesterday. I want to file a claim."
+            },
+            {
+              "id": "B",
+              "text": "Hi Jenny. Is everything fine?",
+              "score": 2,
+              "coaching": "Polite, but less direct than asking how you can help.",
+              "customerReply": "No. I had an accident yesterday and I need to file a claim."
+            },
+            {
+              "id": "C",
+              "text": "Hi Jenny. Do you want to file a claim?",
+              "score": 1,
+              "coaching": "It assumes the purpose before the customer has explained it.",
+              "customerReply": "Yes. I had an accident yesterday and want to file a claim."
+            },
+            {
+              "id": "D",
+              "text": "Hi Jenny. Tell me, what is the issue?",
+              "score": 2,
+              "coaching": "It requests the issue, but the wording is less warm and service-oriented.",
+              "customerReply": "I had an accident yesterday. I want to file a claim."
+            }
+          ]
+        },
+        {
+          "id": "claim-policy",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sure. What is your policy number? I will need it to process your claim.",
+              "score": 2,
+              "coaching": "The request is correct, but it misses an empathetic safety check.",
+              "customerReply": "My policy number is AS16Y76. Fortunately, I was not seriously hurt."
+            },
+            {
+              "id": "B",
+              "text": "You should have been careful while driving. Please give me your policy number.",
+              "score": 0,
+              "coaching": "Never blame the customer. Stay neutral, empathetic, and focused on assistance.",
+              "customerReply": "I was not hurt. My policy number is AS16Y76, but that comment felt unfair."
+            },
+            {
+              "id": "C",
+              "text": "Oh! That's sad. I hope you have your policy number. I won't be able to help you without it.",
+              "score": 1,
+              "coaching": "It shows concern, but the negative wording can make the customer feel blocked.",
+              "customerReply": "I do have it. My policy number is AS16Y76, and I am fine."
+            },
+            {
+              "id": "D",
+              "text": "Oh! I hope you are not hurt. Please give me your policy number so that I can process your claim.",
+              "score": 3,
+              "coaching": "Best balance of empathy, safety, and a clear next step.",
+              "customerReply": "I am fine. Thanks for asking. My policy number is AS16Y76."
+            }
+          ]
+        },
+        {
+          "id": "claim-verification",
+          "options": [
+            {
+              "id": "A",
+              "text": "Thanks. Your residential address is PO Box 68, Test Falls, NY, 13613. Is this information correct?",
+              "score": 2,
+              "coaching": "Address verification is useful, but verify the full name as well.",
+              "customerReply": "Yes, the address is correct. My full name is Jenny Cordon."
+            },
+            {
+              "id": "B",
+              "text": "Thanks. Your full name on the policy is Jenny Cordon. May I know the car that was involved in the accident?",
+              "score": 1,
+              "coaching": "It moves to the vehicle before completing the identity and address verification.",
+              "customerReply": "Yes, that is my name. My address is PO Box 68, Test Falls, NY, 13613."
+            },
+            {
+              "id": "C",
+              "text": "Thanks. Your full name on the policy is Jenny Cordon and your residential address is PO Box 68, Test Falls, NY, 13613. Is this information correct?",
+              "score": 3,
+              "coaching": "Complete verification before collecting claim details.",
+              "customerReply": "Yes, it's correct."
+            },
+            {
+              "id": "D",
+              "text": "Thanks. Did you report the accident to the police?",
+              "score": 0,
+              "coaching": "This skips required customer verification.",
+              "customerReply": "Yes, but do you need to verify my policy details first? My name is Jenny Cordon."
+            }
+          ]
+        },
+        {
+          "id": "claim-vehicle",
+          "options": [
+            {
+              "id": "A",
+              "text": "May I know the make, year, and model of the car involved in the accident?",
+              "score": 3,
+              "coaching": "This collects the key vehicle details in one clear question.",
+              "customerReply": "The model is Prom Quest and the year is 2010."
+            },
+            {
+              "id": "B",
+              "text": "Did you report the accident to the police?",
+              "score": 1,
+              "coaching": "Relevant later, but the vehicle should be identified first.",
+              "customerReply": "Yes. The vehicle involved was a 2010 Prom Quest."
+            },
+            {
+              "id": "C",
+              "text": "May I know the VIN of the car that was involved in the accident?",
+              "score": 2,
+              "coaching": "The VIN can help, but make, model, and year are easier to confirm first.",
+              "customerReply": "I do not have the VIN nearby. The car is a 2010 Prom Quest."
+            },
+            {
+              "id": "D",
+              "text": "Please give me your policy's expiration date.",
+              "score": 0,
+              "coaching": "This does not collect the vehicle information needed for the claim.",
+              "customerReply": "I do not remember it. The car involved was a 2010 Prom Quest."
+            }
+          ]
+        },
+        {
+          "id": "claim-accident-details",
+          "options": [
+            {
+              "id": "A",
+              "text": "Thanks. Please let me know who the driver was at the time of the accident. Did he or she sustain any injuries?",
+              "score": 3,
+              "coaching": "This gathers the driver and injury details needed before arranging an evaluation.",
+              "customerReply": "I was driving the car at that time. Nobody else was with me. I got a minor cut on my forehead."
+            },
+            {
+              "id": "B",
+              "text": "Thanks. I have taken down all the relevant details. You will hear from one of our claims adjusters soon.",
+              "score": 0,
+              "coaching": "The driver and injury information has not been collected yet.",
+              "customerReply": "You have not asked who was driving. I was driving and got a minor cut on my forehead."
+            },
+            {
+              "id": "C",
+              "text": "Thanks. I am scheduling your car's evaluation. One of our claims adjusters will visit you. Are you available tomorrow?",
+              "score": 1,
+              "coaching": "Scheduling is premature before confirming who was driving and whether anyone was injured.",
+              "customerReply": "Before scheduling, you should know that I was driving and got a minor cut on my forehead."
+            },
+            {
+              "id": "D",
+              "text": "Sorry, but the details you mentioned do not match the information in our database. Could you please confirm the VIN once again?",
+              "score": 0,
+              "coaching": "Do not invent a mismatch. Continue collecting the required accident details.",
+              "customerReply": "I was driving and got a minor cut on my forehead. I do not have the VIN with me."
+            }
+          ]
+        },
+        {
+          "id": "claim-evaluation",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sorry to hear that, Jenny. Please let me know the extent of damage to your car so that I can calculate the claim amount.",
+              "score": 2,
+              "coaching": "Empathetic, but the damage should be assessed by the appropriate evaluator rather than calculated in chat.",
+              "customerReply": "The damage is moderate. Can I bring the car in for an evaluation tomorrow?"
+            },
+            {
+              "id": "B",
+              "text": "Sorry to hear that, Jenny. One of our claims adjusters will call you. He will give you an estimate of the claim that you can get.",
+              "score": 1,
+              "coaching": "It does not offer a clear evaluation arrangement or confirm the customer's availability.",
+              "customerReply": "Can I bring the car to the evaluation center tomorrow instead?"
+            },
+            {
+              "id": "C",
+              "text": "Sorry to hear that, Jenny. I will schedule a damage evaluation for your car. Would you like to drive in, or should we send a claims adjuster to your location?",
+              "score": 3,
+              "coaching": "It shows empathy and gives the customer clear evaluation options.",
+              "customerReply": "I can drive in for the evaluation at 10 AM tomorrow."
+            },
+            {
+              "id": "D",
+              "text": "Sorry to hear that, Jenny. You should call and arrange a meeting with your insurance agent. He will evaluate the damage to decide the amount of claim.",
+              "score": 0,
+              "coaching": "Do not transfer responsibility when the evaluation can be scheduled in the current interaction.",
+              "customerReply": "I would prefer to arrange the evaluation with you. I can drive in at 10 AM tomorrow."
+            }
+          ]
+        },
+        {
+          "id": "claim-close",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sure, Jenny. You will receive the address of our evaluation center at your registered email address. Please be on time tomorrow.",
+              "score": 2,
+              "coaching": "It provides the information, but the closing sounds abrupt.",
+              "customerReply": "Thank you. I will be there at 10 AM."
+            },
+            {
+              "id": "B",
+              "text": "Sure, Jenny. You will receive the address of our evaluation center at your registered email address. Shall I end the chat now?",
+              "score": 1,
+              "coaching": "It asks to end the chat instead of checking whether the customer needs anything else.",
+              "customerReply": "Yes, but I would have preferred a more helpful closing."
+            },
+            {
+              "id": "C",
+              "text": "Sure, Jenny. You will receive the address of our evaluation center at your registered email address. You may contact us again if you don't receive it.",
+              "score": 2,
+              "coaching": "Useful information, though it still misses a final offer of assistance.",
+              "customerReply": "Thank you. I will contact you if the email does not arrive."
+            },
+            {
+              "id": "D",
+              "text": "Sure, Jenny. You will receive the address of our evaluation center at your registered email address. Is there anything else that I can help you with?",
+              "score": 3,
+              "coaching": "Clear next step and a professional offer of further assistance.",
+              "customerReply": "Thanks. That's all I needed."
+            }
+          ]
+        }
+      ],
+      "summary": "The customer contacted us to file a claim pertaining to her recent car accident. She will bring the car to our evaluation center at 10 AM tomorrow for assessment by our Auto Damage Adjuster."
+    },
+    {
+      "id": "CHAT-B1-CANCEL-001",
+      "level": "B1",
+      "title": "Cancellation of auto insurance policy",
+      "customer": "Steve Miller",
+      "description": "Verify the policy, explain the required documents, handle an objection, and set cancellation expectations.",
+      "guidelineTitle": "Cancellation of auto insurance policy",
+      "guidelines": [
+        "Request the policy number before discussing account-specific cancellation details.",
+        "Verify a registered contact detail before providing instructions.",
+        "Explain that proof of sale and plate forfeiture must be emailed.",
+        "Acknowledge objections without promising to bypass required documents.",
+        "Set the expectation of 3–5 business days and explain the confirmation method."
+      ],
+      "openingMessage": "Hi. My name is Steve. I need to know the process for cancelling my insurance policy. I plan to sell my car in the next two months.",
+      "steps": [
+        {
+          "id": "cancel-policy",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sure Steve. May I have your full name, please?",
+              "score": 1,
+              "coaching": "The name helps, but the policy number is the best starting point for an account request.",
+              "customerReply": "My full name is Steve Miller, and my policy number is CS21P09."
+            },
+            {
+              "id": "B",
+              "text": "Sure Steve. May I know the reason for the cancellation of your policy?",
+              "score": 2,
+              "coaching": "Reason is relevant, but Steve already said he plans to sell the car. Identify the policy first.",
+              "customerReply": "As I said, I plan to sell my car. My policy number is CS21P09."
+            },
+            {
+              "id": "C",
+              "text": "Sure Steve. May I have your policy number, please?",
+              "score": 3,
+              "coaching": "Correct first step: locate the policy before discussing account-specific requirements.",
+              "customerReply": "My policy number is CS21P09."
+            },
+            {
+              "id": "D",
+              "text": "Sure Steve. May I have your registered cell number, please?",
+              "score": 1,
+              "coaching": "A contact detail may be used for verification, but first identify the policy.",
+              "customerReply": "My cell number is 3185742249, and the policy number is CS21P09."
+            }
+          ]
+        },
+        {
+          "id": "cancel-verification",
+          "options": [
+            {
+              "id": "A",
+              "text": "Thanks. May I know the reason for cancellation of your policy?",
+              "score": 1,
+              "coaching": "The reason is already known; use this step to verify a registered detail.",
+              "customerReply": "I am selling the car. My registered cell number is 3185742249."
+            },
+            {
+              "id": "B",
+              "text": "Sure Steve. May I have your registered cell number, please?",
+              "score": 3,
+              "coaching": "A concise account verification step before giving cancellation instructions.",
+              "customerReply": "It's 3185742249."
+            },
+            {
+              "id": "C",
+              "text": "Thanks. When did you purchase this policy?",
+              "score": 1,
+              "coaching": "This is less reliable and less efficient than verifying a registered contact detail.",
+              "customerReply": "I do not remember the date. My registered cell number is 3185742249."
+            },
+            {
+              "id": "D",
+              "text": "Thanks. Your name is Steve Miller, right?",
+              "score": 2,
+              "coaching": "Name confirmation is useful, but a registered cell number provides stronger verification here.",
+              "customerReply": "Yes. My registered cell number is 3185742249."
+            }
+          ]
+        },
+        {
+          "id": "cancel-documents",
+          "options": [
+            {
+              "id": "A",
+              "text": "You need to email a scanned copy of the proof of sale and plate forfeiture to cancellation@insureyourcar.com.",
+              "score": 3,
+              "coaching": "Complete and specific: both required proofs and the destination are included.",
+              "customerReply": "Can you cancel my policy without these documents? I'll have to spend a lot of time and effort to find them."
+            },
+            {
+              "id": "B",
+              "text": "You need to email a scanned copy of the proof of sale of your car to cancellation@insureyourcar.com.",
+              "score": 1,
+              "coaching": "Incomplete: it omits the proof of plate forfeiture.",
+              "customerReply": "Do I also need proof that I forfeited the plates? Finding both documents will take time."
+            },
+            {
+              "id": "C",
+              "text": "You need to email a scanned copy of the proof of plate forfeiture to cancellation@insureyourcar.com.",
+              "score": 1,
+              "coaching": "Incomplete: it omits the proof of sale.",
+              "customerReply": "Do I also need proof of sale? Finding these documents will take time."
+            },
+            {
+              "id": "D",
+              "text": "You need to submit a scanned copy of the proof of sale and plate forfeiture to your insurance agent.",
+              "score": 2,
+              "coaching": "It includes both documents, but gives the wrong submission channel.",
+              "customerReply": "Can I email them instead? I am concerned about the time and effort involved."
+            }
+          ]
+        },
+        {
+          "id": "cancel-objection",
+          "options": [
+            {
+              "id": "A",
+              "text": "I apologize for the inconvenience. This is a standard process and we have to follow it. Please understand.",
+              "score": 2,
+              "coaching": "It acknowledges inconvenience, but sounds procedural rather than solution-focused.",
+              "customerReply": "I understand. I will send the proofs. What happens after I submit them?"
+            },
+            {
+              "id": "B",
+              "text": "I am afraid it's a mandate. You have to submit these documents for cancellation of your policy. You just have to send an email.",
+              "score": 1,
+              "coaching": "The requirement is correct, but the tone minimizes the customer's concern.",
+              "customerReply": "I understand the rule. What happens after I send the documents?"
+            },
+            {
+              "id": "C",
+              "text": "I am sorry Steve, but I am not sure if that can be done. You can decide whether you want to submit these documents or not.",
+              "score": 0,
+              "coaching": "It is uncertain and does not explain the required process or next step.",
+              "customerReply": "I need a clear answer. If I send them, what happens next?"
+            },
+            {
+              "id": "D",
+              "text": "I understand, Steve. However, the policy cannot be cancelled without these documents. We'll process the cancellation quickly once you submit them.",
+              "score": 3,
+              "coaching": "Empathetic, firm, and focused on the benefit of completing the requirement.",
+              "customerReply": "Okay, I understand. I will send the proofs by email. What is the next step after sending them?"
+            }
+          ]
+        },
+        {
+          "id": "cancel-timeline",
+          "options": [
+            {
+              "id": "A",
+              "text": "We'll cancel your policy soon after receiving the documents. You'll receive a confirmation SMS on your registered cell number.",
+              "score": 2,
+              "coaching": "It explains confirmation but does not provide the expected processing time.",
+              "customerReply": "Thanks. I would also like to know the expected processing time."
+            },
+            {
+              "id": "B",
+              "text": "Your policy will be cancelled within 3–5 business days after receipt of the documents. We'll also send a confirmation email to your registered email address.",
+              "score": 3,
+              "coaching": "Complete expectation-setting: timeline and confirmation channel.",
+              "customerReply": "Thanks."
+            },
+            {
+              "id": "C",
+              "text": "Your policy will be cancelled within 3–5 business days after receipt of the documents. We'll also send a confirmation letter to your registered mailing address.",
+              "score": 2,
+              "coaching": "The timeline is clear, but the expected confirmation channel is email.",
+              "customerReply": "Thanks. I would prefer confirmation by email."
+            },
+            {
+              "id": "D",
+              "text": "Once we receive the required documents, an executive from our team will call you for further assistance and explain the next steps.",
+              "score": 1,
+              "coaching": "It is vague and does not give the required 3–5 business day expectation.",
+              "customerReply": "Can you tell me how many days the cancellation usually takes?"
+            }
+          ]
+        },
+        {
+          "id": "cancel-close",
+          "options": [
+            {
+              "id": "A",
+              "text": "You're welcome. Is there anything else that I can help you with?",
+              "score": 3,
+              "coaching": "Professional close that offers additional help.",
+              "customerReply": "No, that's everything. Thank you for your help."
+            },
+            {
+              "id": "B",
+              "text": "You're welcome. Thanks for contacting us.",
+              "score": 2,
+              "coaching": "Polite, but it does not check whether the customer needs anything else.",
+              "customerReply": "Thank you."
+            },
+            {
+              "id": "C",
+              "text": "Great. Please rate this chat on a scale of 1 to 10.",
+              "score": 1,
+              "coaching": "A rating request should not replace a proper service close.",
+              "customerReply": "I would rather finish the cancellation process first."
+            },
+            {
+              "id": "D",
+              "text": "Great. Take care. Bye.",
+              "score": 1,
+              "coaching": "Friendly but abrupt, with no final offer of assistance.",
+              "customerReply": "Goodbye."
+            }
+          ]
+        }
+      ],
+      "summary": "The customer wishes to cancel his auto insurance policy. I processed his request and informed him that the cancellation will take effect within 3–5 working days after he submits the required proofs."
+    }
+  ]
+}

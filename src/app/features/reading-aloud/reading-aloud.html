@@ -1,0 +1,73 @@
+<div class="page reading-page">
+  <p class="eyebrow">Reading aloud · local recording</p>
+  <h1>Read with clarity.</h1>
+  <p class="lede">Record each sentence, review your voice, and then compare it with the reference pronunciation.</p>
+
+  @if (loading()) {
+    <section class="card state" aria-live="polite">Loading reading exercises…</section>
+  } @else if (loadError()) {
+    <section class="card state"><h2>Reading exercises are unavailable.</h2><p>Check the reading data file and try again.</p><a class="secondary-button" routerLink="/practice">Back to practice</a></section>
+  } @else if (finished()) {
+    <section class="card result" aria-live="polite">
+      <span class="status-chip ready">Session complete</span>
+      <p class="result-number">{{ exercises().length }}</p>
+      <h2>sentences recorded and reviewed</h2>
+      <p>Your recordings remain only on this device. No pronunciation score was generated.</p>
+      <div><button class="primary-button" type="button" (click)="restart()">Practice again</button><a class="secondary-button" routerLink="/practice">Choose another skill</a></div>
+    </section>
+  } @else if (current(); as exercise) {
+    <header class="reading-header">
+      <div><span class="status-chip ready">Speaking practice</span><h2>Sentence {{ index() + 1 }} of {{ exercises().length }}</h2></div>
+      <strong>{{ progressPercent() }}%</strong>
+    </header>
+    <div class="progress-track" aria-hidden="true"><span [style.width.%]="progress()"></span></div>
+
+    <section class="card sentence-card">
+      <p class="instruction">Read the following sentence aloud.</p>
+      <blockquote>{{ exercise.sentence }}</blockquote>
+      <details><summary>Show Spanish help</summary><p>{{ exercise.translation }}</p></details>
+    </section>
+
+    @if (restoring()) {
+      <section class="card state" aria-live="polite">Checking for a recording saved on this device…</section>
+    } @else if (phase() === 'ready') {
+      <section class="card recorder-card">
+        <div class="recorder-symbol" aria-hidden="true">MIC</div>
+        <div><h3>Record your reading</h3><p>You have up to {{ exercise.recordingTime }} seconds. Recording begins only after you press the button and allow microphone access.</p></div>
+        <button class="primary-button" type="button" (click)="startRecording()">Start recording</button>
+      </section>
+      @if (permissionError()) { <p class="alert error" role="alert">{{ permissionError() }}</p> }
+      @if (storageNotice()) { <p class="alert" role="status">{{ storageNotice() }}</p> }
+    } @else if (phase() === 'recording') {
+      <section class="card recording-card" aria-live="polite">
+        <span class="recording-dot" aria-hidden="true"></span>
+        <div><p>Recording now</p><strong role="timer">{{ timerLabel() }}</strong></div>
+        <button class="secondary-button" type="button" (click)="stopRecording()">Stop recording</button>
+      </section>
+    } @else if (recordedUrl(); as recording) {
+      <section class="review-grid">
+        <article class="card audio-card">
+          <span class="status-chip ready">Your recording</span>
+          <h3>Listen to your voice</h3>
+          <audio controls [src]="recording" aria-label="Your reading recording"></audio>
+          <p>{{ storageNotice() }}</p>
+          <button class="secondary-button" type="button" (click)="deleteRecording()">Delete and record again</button>
+        </article>
+
+        <article class="card audio-card">
+          <span class="status-chip">Reference</span>
+          <h3>Compare pronunciation</h3>
+          <audio controls preload="metadata" [src]="exercise.audio" (canplay)="referenceReady.set(true)" (error)="referenceMissing.set(true)" aria-label="Reference pronunciation"></audio>
+          @if (referenceMissing()) { <p class="audio-error" role="status">Reference audio file not found: <code>{{ exercise.audio }}</code></p> }
+          @else { <p>{{ referenceReady() ? 'Reference audio ready.' : 'Checking reference audio…' }}</p> }
+        </article>
+      </section>
+
+      <section class="card self-review">
+        <h3>Quick self-review</h3>
+        <ul><li>Did you pronounce every word?</li><li>Was your pace steady and natural?</li><li>Did the ending sound clear?</li></ul>
+        <button class="primary-button" type="button" (click)="next()">{{ index() === exercises().length - 1 ? 'Finish session' : 'Next sentence' }}</button>
+      </section>
+    }
+  }
+</div>

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.1-2",
+  "items": [
+    {
+      "id": "GRAM-B1-001",
+      "level": "B1",
+      "category": "error identification",
+      "dedupeKey": "no-child-dislike-error-identification",
+      "prompt": "Identify the part that contains the error: “No child dislike the ice cream that I make.”",
+      "options": [
+        { "id": "A", "text": "No child dislike" },
+        { "id": "B", "text": "the ice cream" },
+        { "id": "C", "text": "that I make." },
+        { "id": "D", "text": "No error" }
+      ],
+      "correctOptionId": "A",
+      "explanation": "No child is singular, so the present-simple verb must be dislikes: “No child dislikes the ice cream that I make.”",
+      "translation": "A ningún niño le desagrada el helado que preparo."
+    },
+    {
+      "id": "GRAM-B1-002",
+      "level": "B1",
+      "category": "error identification",
+      "dedupeKey": "going-for-the-walk-error-identification",
+      "prompt": "Identify the part that contains the error: “Going for the walk every evening keeps you fit.”",
+      "options": [
+        { "id": "A", "text": "Going for" },
+        { "id": "B", "text": "the walk every evening" },
+        { "id": "C", "text": "keeps you fit." },
+        { "id": "D", "text": "No error" }
+      ],
+      "correctOptionId": "B",
+      "explanation": "The fixed expression is “go for a walk,” so the sentence should say: “Going for a walk every evening keeps you fit.”",
+      "translation": "Salir a caminar todas las tardes te mantiene en forma."
+    },
+    {
+      "id": "GRAM-B1-003",
+      "level": "B1",
+      "category": "prepositions",
+      "prompt": "Complete the sentence: I am interested ___ this position.",
+      "options": [
+        { "id": "A", "text": "at" },
+        { "id": "B", "text": "on" },
+        { "id": "C", "text": "in" },
+        { "id": "D", "text": "for" }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Interested is normally followed by the preposition in.",
+      "translation": "Estoy interesado en este puesto."
+    },
+    {
+      "id": "GRAM-B1-004",
+      "level": "B1",
+      "category": "present perfect",
+      "prompt": "Choose the best completion: She ___ at this company since 2022.",
+      "options": [
+        { "id": "A", "text": "works" },
+        { "id": "B", "text": "worked" },
+        { "id": "C", "text": "has worked" },
+        { "id": "D", "text": "is working yesterday" }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Use the present perfect for a situation that began in the past and continues now.",
+      "translation": "Ella ha trabajado en esta empresa desde 2022."
+    },
+    {
+      "id": "GRAM-B1-005",
+      "level": "B1",
+      "category": "first conditional",
+      "prompt": "Choose the correct first conditional sentence.",
+      "options": [
+        { "id": "A", "text": "If the customer calls, I will help them." },
+        { "id": "B", "text": "If the customer will call, I help them." },
+        { "id": "C", "text": "If the customer called, I will helped them." },
+        { "id": "D", "text": "If the customer calls, I would helped them." }
+      ],
+      "correctOptionId": "A",
+      "explanation": "The first conditional uses if + present simple, followed by will + base verb.",
+      "translation": "Si el cliente llama, le ayudaré."
+    },
+    {
+      "id": "GRAM-B1-006",
+      "level": "B1",
+      "category": "prepositions",
+      "dedupeKey": "boston-by-sea",
+      "prompt": "Which of the sentences is grammatically correct?",
+      "options": [
+        { "id": "A", "text": "We all decided to go to Boston by sea." },
+        { "id": "B", "text": "We all decided to go to Boston to sea." },
+        { "id": "C", "text": "We all decided to go to Boston of sea." },
+        { "id": "D", "text": "We all decided to go to Boston on sea." }
+      ],
+      "correctOptionId": "A",
+      "explanation": "By sea is the standard expression for traveling by ship or boat.",
+      "translation": "Todos decidimos ir a Boston por mar."
+    },
+    {
+      "id": "GRAM-B1-007",
+      "level": "B1",
+      "category": "past continuous",
+      "dedupeKey": "he-was-eating-in-a-hurry",
+      "prompt": "Which of the sentences is grammatically correct?",
+      "options": [
+        { "id": "A", "text": "He was eating in a hurry." },
+        { "id": "B", "text": "He was to eat in a hurry." },
+        { "id": "C", "text": "He was always ate in a hurry." },
+        { "id": "D", "text": "He was eats in a hurry." }
+      ],
+      "correctOptionId": "A",
+      "explanation": "The past continuous uses was or were followed by the -ing form: was eating.",
+      "translation": "Él estaba comiendo apresuradamente."
+    },
+    {
+      "id": "GRAM-B1-008",
+      "level": "B1",
+      "category": "subject-verb agreement",
+      "dedupeKey": "a-number-of-men-are-required",
+      "prompt": "Which of the sentences is grammatically correct?",
+      "options": [
+        { "id": "A", "text": "A number of men is required for this work." },
+        { "id": "B", "text": "A number of men has required for this work." },
+        { "id": "C", "text": "A number of men are required for this work." },
+        { "id": "D", "text": "A number of men have required for this work." }
+      ],
+      "correctOptionId": "C",
+      "explanation": "A number of followed by a plural noun takes a plural verb, so are required is correct.",
+      "translation": "Se necesita cierto número de hombres para este trabajo."
+    }
+  ]
+}

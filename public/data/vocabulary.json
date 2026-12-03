@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.1-2",
+  "items": [
+    {
+      "id": "VOC-B1-001",
+      "level": "B1",
+      "category": "antonyms",
+      "prompt": "What is the best antonym for UNANIMOUS?",
+      "options": [
+        { "id": "A", "text": "Divided" },
+        { "id": "B", "text": "Common" },
+        { "id": "C", "text": "Friendly" },
+        { "id": "D", "text": "Collective" }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Unanimous means everyone agrees; divided means people disagree.",
+      "translation": "Unanimous = unánime; divided = dividido."
+    },
+    {
+      "id": "VOC-B1-002",
+      "level": "B1",
+      "category": "meaning in context",
+      "prompt": "The manager asked us to resolve the issue promptly. What does promptly mean?",
+      "options": [
+        { "id": "A", "text": "Secretly" },
+        { "id": "B", "text": "Quickly" },
+        { "id": "C", "text": "Eventually" },
+        { "id": "D", "text": "Loudly" }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Promptly means quickly or without unnecessary delay.",
+      "translation": "El gerente nos pidió resolver el problema rápidamente."
+    },
+    {
+      "id": "VOC-B1-003",
+      "level": "B1",
+      "category": "phrasal verbs",
+      "prompt": "Which phrasal verb means “discover information”?",
+      "options": [
+        { "id": "A", "text": "Give up" },
+        { "id": "B", "text": "Find out" },
+        { "id": "C", "text": "Put off" },
+        { "id": "D", "text": "Take after" }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Find out means to discover or learn information.",
+      "translation": "Find out = averiguar o descubrir."
+    },
+    {
+      "id": "VOC-B1-004",
+      "level": "B1",
+      "category": "customer service",
+      "prompt": "A customer who receives a refund gets…",
+      "options": [
+        { "id": "A", "text": "their money back" },
+        { "id": "B", "text": "a new invoice only" },
+        { "id": "C", "text": "a longer delay" },
+        { "id": "D", "text": "a job interview" }
+      ],
+      "correctOptionId": "A",
+      "explanation": "A refund is money returned after a payment.",
+      "translation": "Refund = reembolso."
+    },
+    {
+      "id": "VOC-B1-005",
+      "level": "B1",
+      "category": "synonyms",
+      "prompt": "Which word is closest in meaning to RELIABLE?",
+      "options": [
+        { "id": "A", "text": "Dependable" },
+        { "id": "B", "text": "Temporary" },
+        { "id": "C", "text": "Expensive" },
+        { "id": "D", "text": "Uncertain" }
+      ],
+      "correctOptionId": "A",
+      "explanation": "A reliable person or thing can be depended on.",
+      "translation": "Reliable = confiable; dependable = digno de confianza."
+    },
+    {
+      "id": "VOC-B1-006",
+      "level": "B1",
+      "category": "meaning in context",
+      "dedupeKey": "monika-intelligent-but-rather-lazy",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        { "id": "A", "text": "Monika is quite intelligent but rather industrious." },
+        { "id": "B", "text": "Monika is quite intelligent but rather generous." },
+        { "id": "C", "text": "Monika is quite intelligent but rather lazy." },
+        { "id": "D", "text": "Monika is quite intelligent but rather optimistic." }
+      ],
+      "correctOptionId": "C",
+      "explanation": "But introduces a contrast. Lazy provides the intended contrast with intelligent in this sentence.",
+      "translation": "Monika es bastante inteligente, pero más bien perezosa."
+    },
+    {
+      "id": "VOC-B1-007",
+      "level": "B1",
+      "category": "collocations",
+      "dedupeKey": "jacob-bail-team-out-potential-crisis",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        { "id": "A", "text": "Jacob can bail the team out of the potential demeanor." },
+        { "id": "B", "text": "Jacob can bail the team out of the potential cacophony." },
+        { "id": "C", "text": "Jacob can bail the team out of the potential teaser." },
+        { "id": "D", "text": "Jacob can bail the team out of the potential crisis." }
+      ],
+      "correctOptionId": "D",
+      "explanation": "To bail someone out of a crisis means to help them escape a difficult situation.",
+      "translation": "Jacob puede sacar al equipo de la posible crisis."
+    },
+    {
+      "id": "VOC-B1-008",
+      "level": "B1",
+      "category": "connectors",
+      "dedupeKey": "despite-being-busy-kathy-volunteers",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        { "id": "A", "text": "Despite being busy, Kathy still volunteers more time to charity than most of her friends." },
+        { "id": "B", "text": "Although being busy, Kathy still volunteers more time to charity than most of her friends." },
+        { "id": "C", "text": "Since being busy, Kathy still volunteers more time to charity than most of her friends." },
+        { "id": "D", "text": "However being busy, Kathy still volunteers more time to charity than most of her friends." }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Despite can be followed by a gerund phrase such as being busy. Although normally introduces a clause with a subject and a verb.",
+      "translation": "A pesar de estar ocupada, Kathy dedica más tiempo como voluntaria a obras benéficas que la mayoría de sus amigas."
+    },
+    {
+      "id": "VOC-B1-009",
+      "level": "B1",
+      "category": "antonyms",
+      "dedupeKey": "antonym-eminent-inferior",
+      "prompt": "What is an antonym for the word ‘EMINENT’?",
+      "options": [
+        { "id": "A", "text": "Inferior" },
+        { "id": "B", "text": "Credit" },
+        { "id": "C", "text": "Prestige" },
+        { "id": "D", "text": "Important" }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Eminent means distinguished, important, or high-ranking. Among these choices, inferior is the closest opposite.",
+      "translation": "Eminent = eminente o destacado; inferior = inferior."
+    },
+    {
+      "id": "VOC-B1-010",
+      "level": "B1",
+      "category": "synonyms",
+      "dedupeKey": "synonym-latest-current",
+      "prompt": "What is a synonym for the word ‘LATEST’?",
+      "options": [
+        { "id": "A", "text": "Current" },
+        { "id": "B", "text": "Postponed" },
+        { "id": "C", "text": "Old" },
+        { "id": "D", "text": "Outdated" }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Latest means the most recent or current.",
+      "translation": "Latest = más reciente o actual; current = actual."
+    }
+  ]
+}

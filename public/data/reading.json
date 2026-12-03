@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.1",
+  "items": [
+    {
+      "id": "READ-B1-001",
+      "level": "B1",
+      "sentence": "I am responsible for helping customers solve their problems.",
+      "translation": "Soy responsable de ayudar a los clientes a resolver sus problemas.",
+      "audio": "/audio/reading/reading-001.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-002",
+      "level": "B1",
+      "sentence": "Please provide your reservation number so I can review the details.",
+      "translation": "Por favor, proporcione su número de reservación para que pueda revisar los detalles.",
+      "audio": "/audio/reading/reading-002.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-003",
+      "level": "B1",
+      "sentence": "I understand your concern, and I will do my best to assist you.",
+      "translation": "Entiendo su preocupación y haré todo lo posible por ayudarle.",
+      "audio": "/audio/reading/reading-003.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-004",
+      "level": "B1",
+      "sentence": "Your request has been processed, and a confirmation email will be sent shortly.",
+      "translation": "Su solicitud ha sido procesada y pronto se enviará un correo de confirmación.",
+      "audio": "/audio/reading/reading-004.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-005",
+      "level": "B1",
+      "sentence": "Could you please verify the address associated with your account?",
+      "translation": "¿Podría verificar la dirección asociada con su cuenta?",
+      "audio": "/audio/reading/reading-005.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-006",
+      "level": "B1",
+      "sentence": "Thank you for your patience while I check this information.",
+      "translation": "Gracias por su paciencia mientras reviso esta información.",
+      "audio": "/audio/reading/reading-006.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-007",
+      "level": "B1",
+      "sentence": "The cancellation will take effect within three to five business days.",
+      "translation": "La cancelación entrará en vigor dentro de tres a cinco días hábiles.",
+      "audio": "/audio/reading/reading-007.mp3",
+      "recordingTime": 15
+    },
+    {
+      "id": "READ-B1-008",
+      "level": "B1",
+      "sentence": "Is there anything else I can help you with today?",
+      "translation": "¿Hay algo más en lo que pueda ayudarle hoy?",
+      "audio": "/audio/reading/reading-008.mp3",
+      "recordingTime": 15
+    }
+  ]
+}

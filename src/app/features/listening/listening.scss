@@ -1,0 +1,27 @@
+.listening-page { max-width: 60rem; margin-inline: auto; }
+.listening-page > h1 { margin-bottom: 0.75rem; }
+.listening-card { margin-top: 2rem; padding: clamp(1.2rem, 4vw, 2rem); }
+.listening-card > header { display: flex; justify-content: space-between; gap: 1rem; }
+.listening-card h2 { margin: 0.75rem 0 1.25rem; }
+.listening-card header > strong { color: var(--muted); }
+.audio-zone { display: grid; grid-template-columns: auto 1fr minmax(15rem, 0.8fr); align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--soft); }
+.audio-zone.missing { border-color: color-mix(in srgb, var(--warning) 50%, var(--line)); }
+.audio-symbol { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.8rem; color: white; background: var(--brand); font-weight: 850; }
+.audio-zone code, .audio-zone strong { display: block; }
+.audio-zone code { margin-top: 0.2rem; color: var(--muted); font-size: 0.75rem; overflow-wrap: anywhere; }
+audio { width: 100%; }
+.audio-help { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; color: var(--warning); }
+.audio-help p { margin: 0; }
+.question { margin-top: 2rem; }
+.question h3 { font-size: 1.4rem; }
+.options { display: grid; gap: 0.65rem; }
+.options button { display: grid; grid-template-columns: 2.25rem 1fr; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: 0.8rem; color: var(--ink); background: var(--surface); text-align: left; }
+.options button > span { display: grid; place-items: center; height: 2.1rem; border-radius: 0.55rem; background: var(--soft); font-weight: 800; }
+.options button:hover:not(:disabled) { border-color: var(--brand); }
+.options button.correct { border-color: var(--success); background: var(--success-soft); }
+.options button.incorrect { border-color: var(--danger); background: var(--danger-soft); }
+.feedback { margin-top: 1rem; padding: 1rem; border-radius: 0.8rem; background: var(--soft); }
+.feedback > p { margin: 0.25rem 0 0.8rem; }.feedback details { margin-bottom: 1rem; }.feedback summary { color: var(--brand); cursor: pointer; font-weight: 700; }
+.state, .result { margin-top: 2rem; padding: 2rem; text-align: center; }
+.result > p { margin: 1rem 0 0; color: var(--brand); font-size: 5rem; font-weight: 900; line-height: 1; }.result div { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+@media (max-width: 720px) { .audio-zone { grid-template-columns: auto 1fr; } audio { grid-column: 1 / -1; } .audio-help { align-items: flex-start; flex-direction: column; } }

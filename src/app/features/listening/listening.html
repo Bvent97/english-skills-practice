@@ -1,0 +1,38 @@
+<div class="page listening-page">
+  <p class="eyebrow">Listening · practice mode</p>
+  <h1>Listen for meaning.</h1>
+  <p class="lede">The player activates when you place your MP3 files in the documented folders.</p>
+
+  @if (loading()) { <section class="card state">Loading listening sets…</section> }
+  @else if (finished()) {
+    <section class="card result"><span class="status-chip ready">Session complete</span><p>{{ percentage() }}%</p><h2>{{ correct() }} of {{ totalQuestions() }} correct</h2><div><a class="primary-button" routerLink="/history">View history</a><a class="secondary-button" routerLink="/practice">Choose another skill</a></div></section>
+  } @else if (current(); as set) {
+    <section class="listening-card card">
+      <header><div><span class="status-chip">{{ set.category }}</span><h2>{{ set.title }}</h2></div><strong>Conversation {{ index() + 1 }} / {{ sets().length }}</strong></header>
+      <div class="audio-zone" [class.missing]="audioMissing()">
+        <div class="audio-symbol" aria-hidden="true">LI</div>
+        <div>
+          <strong>{{ audioMissing() ? 'Audio file not found' : audioCompleted() ? 'Audio completed' : audioReady() ? 'Audio ready — listen first' : 'Checking audio…' }}</strong>
+          <code>{{ set.audio }}</code>
+        </div>
+        <audio #audioPlayer controls preload="metadata" [src]="set.audio" (canplay)="audioReady.set(true)" (ended)="completeAudio()" (error)="audioMissing.set(true)" aria-label="Listening exercise audio"></audio>
+      </div>
+      @if (audioMissing()) {
+        <div class="audio-help" role="status"><p>Add the MP3 at the exact path shown above. No audio was generated with this project.</p><button type="button" class="secondary-button" (click)="retry(audioPlayer)">Check again</button></div>
+      } @else if (audioReady() && !audioCompleted()) {
+        <div class="audio-help" role="status"><p>Listen to the complete conversation. The questions will appear when the audio finishes.</p></div>
+      }
+
+      @if (audioCompleted() && question(); as q) {
+        <div class="question"><p class="eyebrow">Question {{ questionNumber() }} of {{ totalQuestions() }}</p><h3>{{ q.prompt }}</h3>
+          <div class="options">
+            @for (option of q.options; track option.id) {
+              <button type="button" [class.correct]="selected() && option.id === q.correctOptionId" [class.incorrect]="selected() === option.id && option.id !== q.correctOptionId" [disabled]="!!selected()" (click)="choose(option.id)"><span>{{ option.id }}</span>{{ option.text }}</button>
+            }
+          </div>
+          @if (selected()) { <div class="feedback" aria-live="polite"><strong>{{ selected() === q.correctOptionId ? 'Correct' : 'Review this detail' }}</strong><p>{{ q.explanation }}</p><details><summary>Show transcript</summary><p>{{ set.transcript }}</p></details><button class="primary-button" type="button" (click)="next(audioPlayer)">{{ nextLabel() }}</button></div> }
+        </div>
+      }
+    </section>
+  } @else { <section class="card state">Listening data could not be loaded.</section> }
+</div>

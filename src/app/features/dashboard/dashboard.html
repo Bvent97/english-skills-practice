@@ -1,0 +1,46 @@
+<div class="page">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Daily English training</p>
+      <h1>Practice with purpose.<br><span>Improve with proof.</span></h1>
+      <p class="lede">Short, focused exercises for the English you use at work and in everyday life. Start with one skill and build a steady routine.</p>
+      <div class="hero-actions">
+        <a class="primary-button" routerLink="/practice">Start practicing</a>
+        <a class="secondary-button" routerLink="/history">View progress</a>
+      </div>
+    </div>
+
+    <aside class="progress-card card" aria-label="Your local progress">
+      <div class="progress-top">
+        <span class="status-chip ready">Local progress</span>
+        <!-- Future feature: display the selected level after real level filtering is implemented. -->
+      </div>
+      <div class="score-ring" [style.--score]="storage.averageScore()">
+        <span>{{ storage.averageScore() }}%</span>
+        <small>average</small>
+      </div>
+      <div class="mini-stats">
+        <div><strong>{{ storage.completedCount() }}</strong><span>sessions</span></div>
+        <div><strong>{{ storage.history().length ? 'Active' : 'New' }}</strong><span>status</span></div>
+      </div>
+      <p>Your results are stored only in this browser.</p>
+    </aside>
+  </section>
+
+  <div class="section-heading">
+    <div><p class="eyebrow">Choose a skill</p><h2>One focused step at a time</h2></div>
+    <a class="text-link" routerLink="/practice">See all modules</a>
+  </div>
+
+  <section class="module-grid" aria-label="Practice modules">
+    @for (module of modules; track module.title) {
+      <a class="module-card card" [routerLink]="module.route">
+        <span class="module-code">{{ module.code }}</span>
+        <span class="status-chip" [class.ready]="module.ready">{{ module.ready ? 'Ready' : 'Next phase' }}</span>
+        <h3>{{ module.title }}</h3>
+        <p>{{ module.text }}</p>
+        <strong>{{ module.ready ? 'Practice now' : 'See the plan' }}</strong>
+      </a>
+    }
+  </section>
+</div>

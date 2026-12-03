@@ -1,0 +1,44 @@
+<div class="page quiz-page">
+  @if (loading()) {
+    <section class="state-card card" aria-live="polite"><p>Loading questions…</p></section>
+  } @else if (loadError()) {
+    <section class="state-card card"><p class="eyebrow">Could not load</p><h1>Questions are unavailable.</h1><p>Check that the JSON files exist in <code>public/data/</code>.</p><a class="secondary-button" routerLink="/practice">Back to practice</a></section>
+  } @else if (finished()) {
+    <section class="result card" aria-live="polite">
+      <span class="status-chip ready">Session complete</span>
+      <p class="result-score">{{ percentage() }}%</p>
+      <h1>{{ percentage() >= 80 ? 'Strong work.' : percentage() >= 60 ? 'Good progress.' : 'Keep building.' }}</h1>
+      <p>You answered {{ correct() }} of {{ questions().length }} questions correctly. This objective score has been saved on this device.</p>
+      <div class="result-actions"><button class="primary-button" type="button" (click)="restart()">Practice again</button><a class="secondary-button" routerLink="/history">View history</a></div>
+    </section>
+  } @else {
+    <header class="quiz-header">
+      <div><p class="eyebrow">{{ kind }} · practice</p><h1>{{ title }}</h1><p class="lede">{{ subtitle }}</p></div>
+      <!-- Future feature: restore the selected-level label when question filtering is implemented. -->
+      <div class="question-count"><strong>{{ index() + 1 }}</strong><span>of {{ questions().length }}</span></div>
+    </header>
+    <div class="progress-track" aria-hidden="true"><span [style.width.%]="progress()"></span></div>
+
+    @if (current(); as question) {
+      <section class="question-card card">
+        <span class="status-chip">{{ question.category }}</span>
+        <h2>{{ question.prompt }}</h2>
+        <div class="options" role="group" aria-label="Answer options">
+          @for (option of question.options; track option.id) {
+            <button type="button" class="option" [class]="'option ' + optionState(option.id)" [disabled]="!!selectedOptionId()" (click)="choose(option.id)">
+              <span>{{ option.id }}</span><strong>{{ option.text }}</strong>
+            </button>
+          }
+        </div>
+        @if (selectedOptionId()) {
+          <div class="feedback" [class.success]="selectedOptionId() === question.correctOptionId" aria-live="polite">
+            <strong>{{ selectedOptionId() === question.correctOptionId ? 'Correct' : 'Not quite' }}</strong>
+            <p>{{ question.explanation }}</p>
+            @if (question.translation) { <small>{{ question.translation }}</small> }
+          </div>
+          <button class="primary-button next" type="button" (click)="next()">{{ index() === questions().length - 1 ? 'See results' : 'Next question' }}</button>
+        }
+      </section>
+    }
+  }
+</div>

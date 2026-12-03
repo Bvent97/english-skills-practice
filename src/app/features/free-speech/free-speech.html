@@ -1,0 +1,114 @@
+<div class="page speech-page">
+  <p class="eyebrow">Free Speech · visual description</p>
+  <h1>Observe. Organize. Speak.</h1>
+  <p class="lede">Study each scene, prepare your ideas, and record a clear 45-second description in English.</p>
+
+  @if (loading()) {
+    <section class="card state" aria-live="polite">Loading speaking scenes…</section>
+  } @else if (loadError()) {
+    <section class="card state">
+      <h2>Speaking scenes are unavailable.</h2>
+      <p>Check the Free Speech data file and try again.</p>
+      <a class="secondary-button" routerLink="/practice">Back to practice</a>
+    </section>
+  } @else if (phase() === 'result') {
+    <section class="card result" aria-live="polite">
+      <span class="status-chip ready">Session complete</span>
+      <p class="result-number">{{ finalScore() }}%</p>
+      <h2>self-assessment average</h2>
+      <p>This score is based on your own rubric ratings across {{ prompts().length }} scenes. It is not an automatic pronunciation score.</p>
+      <div>
+        <button class="primary-button" type="button" (click)="restart()">Practice again</button>
+        <a class="secondary-button" routerLink="/practice">Choose another skill</a>
+      </div>
+    </section>
+  } @else if (current(); as prompt) {
+    <header class="speech-header">
+      <div>
+        <span class="status-chip ready">Scene description</span>
+        <h2>Scene {{ index() + 1 }} of {{ prompts().length }}</h2>
+      </div>
+      <strong>{{ progressPercent() }}%</strong>
+    </header>
+    <div class="progress-track" aria-hidden="true"><span [style.width.%]="progress()"></span></div>
+
+    <section class="card scene-card">
+      @if (!imageMissing()) {
+        <img [src]="prompt.image" [alt]="prompt.imageAlt" (error)="imageMissing.set(true)">
+      } @else {
+        <div class="image-error" role="status">Scene image unavailable: <code>{{ prompt.image }}</code></div>
+      }
+      <div class="scene-copy">
+        <p class="topic-label">{{ prompt.title }}</p>
+        <h3>{{ prompt.prompt }}</h3>
+        <p lang="es">{{ prompt.translation }}</p>
+        <details>
+          <summary>Show talking points</summary>
+          <ul>@for (point of prompt.talkingPoints; track point) { <li>{{ point }}</li> }</ul>
+        </details>
+      </div>
+    </section>
+
+    @if (restoring()) {
+      <section class="card state" aria-live="polite">Checking for a recording saved on this device…</section>
+    } @else if (phase() === 'ready') {
+      <section class="card action-card">
+        <div><p class="step-label">Step 1</p><h3>Prepare, then speak automatically</h3><p>Allow microphone access, prepare for {{ prompt.prepTime }} seconds, and recording will begin automatically for {{ prompt.speakingTime }} seconds.</p></div>
+        <button class="primary-button" type="button" (click)="startPreparation()">Start preparation</button>
+      </section>
+      @if (permissionError()) { <p class="alert error" role="alert">{{ permissionError() }}</p> }
+      @if (storageNotice()) { <p class="alert" role="status">{{ storageNotice() }}</p> }
+    } @else if (phase() === 'preparing') {
+      <section class="card timer-card" aria-live="polite">
+        <div><p class="step-label">Preparing</p><h3>Organize your opening, details, and conclusion.</h3><p>Microphone ready. Recording starts automatically at 00:00.</p></div>
+        <strong role="timer">{{ timerLabel() }}</strong>
+      </section>
+    } @else if (phase() === 'recording') {
+      <section class="card recording-card" aria-live="polite">
+        <span class="recording-dot" aria-hidden="true"></span>
+        <div><p>Recording your description · stops automatically at 00:00</p><strong role="timer">{{ timerLabel() }}</strong></div>
+      </section>
+    } @else if (phase() === 'review' && recordedUrl(); as recording) {
+      <section class="review-grid">
+        <article class="card recording-review">
+          <span class="status-chip ready">Your response</span>
+          <h3>Listen before rating yourself</h3>
+          <audio controls [src]="recording" aria-label="Your Free Speech recording"></audio>
+          <p>{{ storageNotice() }}</p>
+          <button class="secondary-button" type="button" (click)="deleteRecording()">Delete and record again</button>
+        </article>
+
+        <article class="card model-answer">
+          <span class="status-chip">Example</span>
+          <h3>Model response</h3>
+          <details>
+            <summary>Show example after reviewing your answer</summary>
+            <p>{{ prompt.modelAnswer }}</p>
+          </details>
+        </article>
+      </section>
+
+      <section class="card rubric-card">
+        <div class="rubric-heading">
+          <div><p class="step-label">Step 3</p><h3>Rate your response</h3></div>
+          <strong>{{ allRated() ? currentScore() + '%' : '1–5' }}</strong>
+        </div>
+        <p class="rubric-note">Choose 1 for “needs practice” and 5 for “strong”.</p>
+        @for (criterion of criteria; track criterion.key) {
+          <div class="criterion">
+            <div><h4>{{ criterion.label }}</h4><p>{{ criterion.hint }}</p></div>
+            <div class="rating" role="group" [attr.aria-label]="criterion.label + ' rating'">
+              @for (score of ratingOptions; track score) {
+                <button type="button" [class.selected]="ratings()[criterion.key] === score" [attr.aria-pressed]="ratings()[criterion.key] === score" (click)="setRating(criterion.key, score)">{{ score }}</button>
+              }
+            </div>
+          </div>
+        }
+        <div class="rubric-actions">
+          @if (!allRated()) { <p role="status">Rate all five areas to continue.</p> }
+          <button class="primary-button" type="button" [disabled]="!allRated()" (click)="next()">{{ index() === prompts().length - 1 ? 'Finish session' : 'Next scene' }}</button>
+        </div>
+      </section>
+    }
+  }
+</div>

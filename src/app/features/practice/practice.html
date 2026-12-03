@@ -1,0 +1,14 @@
+<div class="page">
+  <p class="eyebrow">Practice library</p>
+  <h1>What will you work on?</h1>
+  <p class="lede">Choose one skill. Ready modules save results on this device; upcoming modules show what will be added next.</p>
+  <section class="practice-list" aria-label="All practice modules">
+    @for (module of modules; track module.title; let index = $index) {
+      <a class="practice-row card" [routerLink]="module.route">
+        <span class="index">{{ (index + 1).toString().padStart(2, '0') }}</span>
+        <div><span class="status-chip" [class.ready]="module.ready">{{ module.tag }}</span><h2>{{ module.title }}</h2><p>{{ module.text }}</p></div>
+        <div class="meta"><span>{{ module.meta }}</span><strong>{{ module.ready ? 'Open module' : 'View plan' }}</strong></div>
+      </a>
+    }
+  </section>
+</div>
