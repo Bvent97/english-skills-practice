@@ -38,6 +38,7 @@ describe('FreeSpeech', () => {
         id: 'SPEECH-B1-001', level: 'B1', title: 'Resort',
         prompt: 'Describe the scene of a resort.', translation: 'Describe la escena de un resort.',
         image: '/images/free-speech/free-speech-resort.png', imageAlt: 'A resort scene.',
+        imageWidth: 1100, imageHeight: 368,
         talkingPoints: ['The location'], modelAnswer: 'The resort is beside the ocean.',
         prepTime: 30, speakingTime: 45
       }]
@@ -88,6 +89,7 @@ describe('FreeSpeech', () => {
         id: 'SPEECH-B1-001', level: 'B1', title: 'Resort',
         prompt: 'Describe the scene of a resort.', translation: 'Describe la escena de un resort.',
         image: '/images/free-speech/free-speech-resort.png', imageAlt: 'A resort scene.',
+        imageWidth: 1100, imageHeight: 368,
         talkingPoints: ['The location'], modelAnswer: 'The resort is beside the ocean.',
         prepTime: 30, speakingTime: 45
       }]

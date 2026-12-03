@@ -6,7 +6,7 @@
 .progress-track { height: 0.45rem; margin: 1rem 0 1.4rem; overflow: hidden; border-radius: 999px; background: var(--soft); }
 .progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width 180ms ease; }
 .scene-card { overflow: hidden; }
-.scene-card img { display: block; width: 100%; aspect-ratio: 1100 / 368; object-fit: contain; background: white; }
+.scene-card img { display: block; width: 100%; height: auto; background: white; }
 .scene-copy { padding: clamp(1.2rem, 4vw, 1.8rem); border-top: 1px solid var(--line); }
 .scene-copy h3 { margin: 0.25rem 0 0.35rem; font-size: clamp(1.35rem, 3vw, 2rem); }
 .scene-copy > p:not(.topic-label) { margin-bottom: 0.8rem; color: var(--muted); }
@@ -58,7 +58,6 @@
 @keyframes pulse { 70% { box-shadow: 0 0 0 0.7rem rgb(194 65 59 / 0%); } 100% { box-shadow: 0 0 0 0 rgb(194 65 59 / 0%); } }
 @media (prefers-reduced-motion: reduce) { .recording-dot { animation: none; } }
 @media (max-width: 760px) {
-  .scene-card img { aspect-ratio: auto; }
   .action-card, .recording-card { align-items: flex-start; flex-direction: column; }
   .action-card .primary-button { width: 100%; }
   .review-grid { grid-template-columns: 1fr; }

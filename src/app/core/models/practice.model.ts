@@ -77,6 +77,8 @@ export interface FreeSpeechPrompt {
   translation: string;
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   talkingPoints: string[];
   modelAnswer: string;
   prepTime: number;

@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FreeSpeechPrompt } from '../../core/models/practice.model';
@@ -13,7 +14,7 @@ const EMPTY_RATINGS: Ratings = { clarity: 0, fluency: 0, vocabulary: 0, grammar:
 
 @Component({
   selector: 'app-free-speech',
-  imports: [RouterLink],
+  imports: [RouterLink, NgOptimizedImage],
   templateUrl: './free-speech.html',
   styleUrl: './free-speech.scss'
 })

@@ -34,7 +34,14 @@
 
     <section class="card scene-card">
       @if (!imageMissing()) {
-        <img [src]="prompt.image" [alt]="prompt.imageAlt" (error)="imageMissing.set(true)">
+        <img
+          [ngSrc]="prompt.image"
+          [alt]="prompt.imageAlt"
+          [width]="prompt.imageWidth"
+          [height]="prompt.imageHeight"
+          priority
+          (error)="imageMissing.set(true)"
+        >
       } @else {
         <div class="image-error" role="status">Scene image unavailable: <code>{{ prompt.image }}</code></div>
       }
