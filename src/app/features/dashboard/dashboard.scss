@@ -1,19 +1,6 @@
-.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 0.7fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); min-height: 31rem; }
+.hero { display: flex; align-items: center; max-width: 50rem; min-height: 31rem; }
 h1 span { color: var(--brand); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.progress-card { padding: 1.25rem; }
-.progress-top { display: flex; align-items: center; justify-content: space-between; }
-.progress-top > strong { color: var(--brand); font-size: 1.1rem; }
-.score-ring { --score: 0; display: grid; place-content: center; width: 11rem; height: 11rem; margin: 1.75rem auto; border-radius: 50%; background: radial-gradient(circle at center, var(--surface) 59%, transparent 60%), conic-gradient(var(--brand) calc(var(--score) * 1%), var(--soft) 0); }
-.score-ring span, .score-ring small { display: block; text-align: center; }
-.score-ring span { font-size: 2rem; font-weight: 850; line-height: 1; }
-.score-ring small { margin-top: 0.35rem; color: var(--muted); }
-.mini-stats { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); }
-.mini-stats div { padding: 0.85rem; text-align: center; }
-.mini-stats div + div { border-left: 1px solid var(--line); }
-.mini-stats strong, .mini-stats span { display: block; }
-.mini-stats span, .progress-card > p { color: var(--muted); font-size: 0.8rem; }
-.progress-card > p { margin: 1rem 0 0; text-align: center; }
 .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .module-card { position: relative; min-height: 13rem; padding: 1.25rem; color: var(--ink); text-decoration: none; transition: transform 160ms ease, border-color 160ms ease; }
 .module-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
@@ -22,5 +9,5 @@ h1 span { color: var(--brand); }
 .module-card h3 { margin: 1.1rem 0 0.45rem; }
 .module-card p { min-height: 3.2rem; margin-bottom: 0.8rem; color: var(--muted); font-size: 0.92rem; }
 .module-card > strong { color: var(--brand); font-size: 0.84rem; }
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 2rem; } .progress-card { max-width: 28rem; } .module-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .hero { padding-top: 2rem; } .module-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .module-grid { grid-template-columns: 1fr; } .hero { min-height: auto; } }

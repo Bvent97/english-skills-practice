@@ -1,7 +1,7 @@
 <div class="page">
   <p class="eyebrow">Local progress</p>
   <h1>Your practice history</h1>
-  <p class="lede">Objective, typing, chat simulation, and Free Speech self-assessments appear here. Speaking recordings are stored separately on this device.</p>
+  <p class="lede">Objective, typing, and chat simulation results appear here. Speaking recordings are stored separately on this device.</p>
 
   <section class="summary-grid" aria-label="Progress summary">
     <div class="card"><span>Sessions</span><strong>{{ storage.completedCount() }}</strong></div>
@@ -21,6 +21,6 @@
       }
     </section>
   } @else {
-    <section class="empty card"><span class="module-badge">EP</span><h2>Your first result will appear here.</h2><p>Complete Grammar, Vocabulary, Listening, Typing, Chat, or Free Speech practice to begin tracking progress.</p><a class="primary-button" routerLink="/practice">Choose a practice</a></section>
+    <section class="empty card"><span class="module-badge">EP</span><h2>Your first result will appear here.</h2><p>Complete Grammar, Vocabulary, Listening, Typing, or Chat practice to begin tracking progress.</p><a class="primary-button" routerLink="/practice">Choose a practice</a></section>
   }
 </div>

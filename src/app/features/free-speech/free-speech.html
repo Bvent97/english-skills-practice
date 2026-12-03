@@ -14,9 +14,8 @@
   } @else if (phase() === 'result') {
     <section class="card result" aria-live="polite">
       <span class="status-chip ready">Session complete</span>
-      <p class="result-number">{{ finalScore() }}%</p>
-      <h2>self-assessment average</h2>
-      <p>This score is based on your own rubric ratings across {{ prompts().length }} scenes. It is not an automatic pronunciation score.</p>
+      <h2>You completed all {{ prompts().length }} scenes.</h2>
+      <p>Your recordings remain saved only on this device so you can review or repeat the activity later.</p>
       <div>
         <button class="primary-button" type="button" (click)="restart()">Practice again</button>
         <a class="secondary-button" routerLink="/practice">Choose another skill</a>
@@ -79,7 +78,7 @@
       <section class="review-grid">
         <article class="card recording-review">
           <span class="status-chip ready">Your response</span>
-          <h3>Listen before rating yourself</h3>
+          <h3>Listen before continuing</h3>
           <audio controls [src]="recording" aria-label="Your Free Speech recording"></audio>
           <p>{{ storageNotice() }}</p>
           <button class="secondary-button" type="button" (click)="deleteRecording()">Delete and record again</button>
@@ -95,27 +94,9 @@
         </article>
       </section>
 
-      <section class="card rubric-card">
-        <div class="rubric-heading">
-          <div><p class="step-label">Step 3</p><h3>Rate your response</h3></div>
-          <strong>{{ allRated() ? currentScore() + '%' : '1–5' }}</strong>
-        </div>
-        <p class="rubric-note">Choose 1 for “needs practice” and 5 for “strong”.</p>
-        @for (criterion of criteria; track criterion.key) {
-          <div class="criterion">
-            <div><h4>{{ criterion.label }}</h4><p>{{ criterion.hint }}</p></div>
-            <div class="rating" role="group" [attr.aria-label]="criterion.label + ' rating'">
-              @for (score of ratingOptions; track score) {
-                <button type="button" [class.selected]="ratings()[criterion.key] === score" [attr.aria-pressed]="ratings()[criterion.key] === score" (click)="setRating(criterion.key, score)">{{ score }}</button>
-              }
-            </div>
-          </div>
-        }
-        <div class="rubric-actions">
-          @if (!allRated()) { <p role="status">Rate all five areas to continue.</p> }
-          <button class="primary-button" type="button" [disabled]="!allRated()" (click)="next()">{{ index() === prompts().length - 1 ? 'Finish session' : 'Next scene' }}</button>
-        </div>
-      </section>
+      <div class="review-actions">
+        <button class="primary-button" type="button" (click)="next()">{{ index() === prompts().length - 1 ? 'Finish session' : 'Next scene' }}</button>
+      </div>
     }
   }
 </div>

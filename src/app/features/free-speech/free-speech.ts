@@ -4,13 +4,8 @@ import { RouterLink } from '@angular/router';
 import { FreeSpeechPrompt } from '../../core/models/practice.model';
 import { QuestionService } from '../../core/services/question.service';
 import { RecordingStorageService } from '../../core/services/recording-storage.service';
-import { StorageService } from '../../core/services/storage.service';
 
 type SpeechPhase = 'ready' | 'preparing' | 'recording' | 'review' | 'result';
-type RatingKey = 'clarity' | 'fluency' | 'vocabulary' | 'grammar' | 'organization';
-type Ratings = Record<RatingKey, number>;
-
-const EMPTY_RATINGS: Ratings = { clarity: 0, fluency: 0, vocabulary: 0, grammar: 0, organization: 0 };
 
 @Component({
   selector: 'app-free-speech',
@@ -21,16 +16,6 @@ const EMPTY_RATINGS: Ratings = { clarity: 0, fluency: 0, vocabulary: 0, grammar:
 export class FreeSpeech implements OnDestroy {
   private readonly questionService = inject(QuestionService);
   private readonly recordingStorage = inject(RecordingStorageService);
-  private readonly storage = inject(StorageService);
-
-  protected readonly criteria: ReadonlyArray<{ key: RatingKey; label: string; hint: string }> = [
-    { key: 'clarity', label: 'Clarity', hint: 'Your ideas and pronunciation were easy to understand.' },
-    { key: 'fluency', label: 'Fluency', hint: 'You maintained a natural pace without long pauses.' },
-    { key: 'vocabulary', label: 'Vocabulary', hint: 'You used useful and varied words for the scene.' },
-    { key: 'grammar', label: 'Grammar', hint: 'Your sentences were complete and mostly accurate.' },
-    { key: 'organization', label: 'Organization', hint: 'Your description had a clear beginning, middle, and ending.' }
-  ];
-  protected readonly ratingOptions = [1, 2, 3, 4, 5] as const;
   protected readonly prompts = signal<FreeSpeechPrompt[]>([]);
   protected readonly index = signal(0);
   protected readonly loading = signal(true);
@@ -42,8 +27,6 @@ export class FreeSpeech implements OnDestroy {
   protected readonly permissionError = signal<string | null>(null);
   protected readonly storageNotice = signal<string | null>(null);
   protected readonly imageMissing = signal(false);
-  protected readonly ratings = signal<Ratings>({ ...EMPTY_RATINGS });
-  protected readonly sessionScores = signal<number[]>([]);
   protected readonly current = computed(() => this.prompts()[this.index()]);
   protected readonly progress = computed(() => this.prompts().length ? ((this.index() + 1) / this.prompts().length) * 100 : 0);
   protected readonly progressPercent = computed(() => Math.round(this.progress()));
@@ -51,15 +34,6 @@ export class FreeSpeech implements OnDestroy {
     const minutes = Math.floor(this.secondsLeft() / 60);
     const seconds = this.secondsLeft() % 60;
     return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-  });
-  protected readonly allRated = computed(() => this.criteria.every(criterion => this.ratings()[criterion.key] > 0));
-  protected readonly currentScore = computed(() => {
-    const values = Object.values(this.ratings());
-    return Math.round(values.reduce((sum, value) => sum + value, 0) / (values.length * 5) * 100);
-  });
-  protected readonly finalScore = computed(() => {
-    const values = this.sessionScores();
-    return values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : 0;
   });
 
   private recorder: MediaRecorder | null = null;
@@ -69,7 +43,6 @@ export class FreeSpeech implements OnDestroy {
   private objectUrl: string | null = null;
   private restoreToken = 0;
   private destroyed = false;
-  private resultSaved = false;
 
   constructor() {
     this.questionService.getFreeSpeechPrompts().subscribe({
@@ -136,10 +109,6 @@ export class FreeSpeech implements OnDestroy {
     if (this.recorder && this.recorder.state !== 'inactive') this.recorder.stop();
   }
 
-  protected setRating(key: RatingKey, value: number): void {
-    this.ratings.update(ratings => ({ ...ratings, [key]: value }));
-  }
-
   protected async deleteRecording(): Promise<void> {
     const prompt = this.current();
     if (!prompt) return;
@@ -153,16 +122,10 @@ export class FreeSpeech implements OnDestroy {
 
     this.revokeObjectUrl();
     this.recordedUrl.set(null);
-    this.ratings.set({ ...EMPTY_RATINGS });
     this.phase.set('ready');
   }
 
   protected next(): void {
-    if (!this.allRated()) return;
-
-    const updatedScores = [...this.sessionScores(), this.currentScore()];
-    this.sessionScores.set(updatedScores);
-
     if (this.index() < this.prompts().length - 1) {
       this.index.update(value => value + 1);
       this.resetPromptState();
@@ -172,15 +135,12 @@ export class FreeSpeech implements OnDestroy {
 
     this.revokeObjectUrl();
     this.phase.set('result');
-    this.saveResult();
   }
 
   protected restart(): void {
     this.clearTimer();
     this.stopTracks();
     this.index.set(0);
-    this.sessionScores.set([]);
-    this.resultSaved = false;
     this.resetPromptState();
     void this.restoreRecording();
   }
@@ -284,22 +244,7 @@ export class FreeSpeech implements OnDestroy {
     this.permissionError.set(null);
     this.storageNotice.set(null);
     this.imageMissing.set(false);
-    this.ratings.set({ ...EMPTY_RATINGS });
     this.phase.set('ready');
-  }
-
-  private saveResult(): void {
-    if (this.resultSaved) return;
-    this.storage.addResult({
-      id: crypto.randomUUID(),
-      module: 'free-speech',
-      level: this.storage.selectedLevel(),
-      correct: this.finalScore(),
-      total: 100,
-      percentage: this.finalScore(),
-      completedAt: new Date().toISOString()
-    });
-    this.resultSaved = true;
   }
 
   private revokeObjectUrl(): void {

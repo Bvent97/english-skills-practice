@@ -11,6 +11,6 @@ export class Practice {
     { title: 'Chat simulation', tag: 'Customer care', meta: '2 scenarios · adaptive scoring', text: 'Choose professional replies, follow the correct process, and write an exact case summary.', route: '/practice/chat', ready: true },
     { title: 'Reading aloud', tag: 'Speaking', meta: '8 sentences · local recording', text: 'Read, record locally, and compare your delivery with a reference.', route: '/practice/reading', ready: true },
     { title: 'Listen & repeat', tag: 'Speaking', meta: '27 sentences · listen before recording', text: 'Listen carefully and record a natural repetition of the sentence.', route: '/practice/repeat', ready: true },
-    { title: 'Free speech', tag: 'Speaking', meta: '7 scenes · 30 sec prep + 45 sec speech', text: 'Describe a visual scene, record your response, and assess it with a clear rubric.', route: '/practice/free-speech', ready: true }
+    { title: 'Free speech', tag: 'Speaking', meta: '7 scenes · 30 sec prep + 45 sec speech', text: 'Describe a visual scene, record your response, and review it before continuing.', route: '/practice/free-speech', ready: true }
   ];
 }

@@ -10,21 +10,6 @@
       </div>
     </div>
 
-    <aside class="progress-card card" aria-label="Your local progress">
-      <div class="progress-top">
-        <span class="status-chip ready">Local progress</span>
-        <!-- Future feature: display the selected level after real level filtering is implemented. -->
-      </div>
-      <div class="score-ring" [style.--score]="storage.averageScore()">
-        <span>{{ storage.averageScore() }}%</span>
-        <small>average</small>
-      </div>
-      <div class="mini-stats">
-        <div><strong>{{ storage.completedCount() }}</strong><span>sessions</span></div>
-        <div><strong>{{ storage.history().length ? 'Active' : 'New' }}</strong><span>status</span></div>
-      </div>
-      <p>Your results are stored only in this browser.</p>
-    </aside>
   </section>
 
   <div class="section-heading">
