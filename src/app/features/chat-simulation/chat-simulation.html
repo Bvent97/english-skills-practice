@@ -90,7 +90,7 @@
           <summary>Review every decision</summary>
           <ol>@for (choice of choices(); track choice.stepId) { <li><strong>{{ feedbackLabel(choice.score) }}:</strong> {{ choice.text }}<p>{{ choice.coaching }}</p></li> }</ol>
         </details>
-        <div class="result-actions"><button type="button" class="primary-button" (click)="startScenario(activeScenario)">Retry this scenario</button><button type="button" class="secondary-button" (click)="chooseAnother()">Choose another</button><a class="text-link" routerLink="/history">View history</a></div>
+        <div class="result-actions"><button type="button" class="primary-button" (click)="startScenario(activeScenario)">Retry this scenario</button><button type="button" class="secondary-button" (click)="chooseAnother()">Choose another</button></div>
       </section>
     }
   }

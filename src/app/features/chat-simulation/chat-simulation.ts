@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { ChatOption, ChatScenario } from '../../core/models/practice.model';
 import { QuestionService } from '../../core/services/question.service';
 import { StorageService } from '../../core/services/storage.service';
@@ -28,7 +27,7 @@ interface SimulationResult {
 
 @Component({
   selector: 'app-chat-simulation',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './chat-simulation.html',
   styleUrl: './chat-simulation.scss'
 })

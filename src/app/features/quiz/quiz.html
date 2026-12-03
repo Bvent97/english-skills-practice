@@ -9,7 +9,7 @@
       <p class="result-score">{{ percentage() }}%</p>
       <h1>{{ percentage() >= 80 ? 'Strong work.' : percentage() >= 60 ? 'Good progress.' : 'Keep building.' }}</h1>
       <p>You answered {{ correct() }} of {{ questions().length }} questions correctly. This objective score has been saved on this device.</p>
-      <div class="result-actions"><button class="primary-button" type="button" (click)="restart()">Practice again</button><a class="secondary-button" routerLink="/history">View history</a></div>
+      <div class="result-actions"><button class="primary-button" type="button" (click)="restart()">Practice again</button></div>
     </section>
   } @else {
     <header class="quiz-header">

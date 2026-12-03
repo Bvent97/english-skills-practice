@@ -5,7 +5,7 @@
 
   @if (loading()) { <section class="card state">Loading listening sets…</section> }
   @else if (finished()) {
-    <section class="card result"><span class="status-chip ready">Session complete</span><p>{{ percentage() }}%</p><h2>{{ correct() }} of {{ totalQuestions() }} correct</h2><div><a class="primary-button" routerLink="/history">View history</a><a class="secondary-button" routerLink="/practice">Choose another skill</a></div></section>
+    <section class="card result"><span class="status-chip ready">Session complete</span><p>{{ percentage() }}%</p><h2>{{ correct() }} of {{ totalQuestions() }} correct</h2><div><a class="primary-button" routerLink="/practice">Choose another skill</a></div></section>
   } @else if (current(); as set) {
     <section class="listening-card card">
       <header><div><span class="status-chip">{{ set.category }}</span><h2>{{ set.title }}</h2></div><strong>Conversation {{ index() + 1 }} / {{ sets().length }}</strong></header>

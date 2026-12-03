@@ -1,5 +1,4 @@
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { StorageService } from '../../core/services/storage.service';
 
 type TypingPhase = 'instructions' | 'practice' | 'assessment' | 'result';
@@ -15,7 +14,7 @@ interface TypingResult {
 
 @Component({
   selector: 'app-typing',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './typing.html',
   styleUrl: './typing.scss'
 })
